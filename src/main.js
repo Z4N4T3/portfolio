@@ -1,0 +1,1161 @@
+import './index.css';
+
+// Experiences Dataset
+const EXPERIENCES = [
+  {
+    id: "exp-1",
+    action: "DISPATCH",
+    role: "Systems Administrator & Integration Specialist",
+    company: "SG Brands",
+    department: "Marketing / IT Operations",
+    location: "Remote",
+    duration: "Apr 2026 – Jun 2026",
+    postedDate: "2026",
+    reportingTo: "N/A",
+    roleType: "Temporary Contract",
+    points: 15,
+    updatedDaysAgo: 10,
+    version: "V.04",
+    tag: "INTEGRATION",
+    icon: "integration_instructions",
+    description: "Brought on as a short-term technical contractor to support SG Brands' Marketing team, focusing on reducing manual overhead through process improvements and hands-on technical guidance.<br><br>Designed and maintained automated integrations using Zapier and Make (Integromat) to streamline lead-capture pipelines and keep CRM data synchronized accurately and in real time across systems.<br><br>Also handled backend operations across the company's broader tech stack — administering Google Workspace, provisioning user access, and maintaining platform infrastructure.",
+    references: [
+      "Automation & Integration",
+      "CRM Sync",
+      "Workflow Optimization"
+    ],
+    keyTools: "Zapier, Make (Integromat), Google Workspace"
+  },
+  {
+    id: "exp-2",
+    action: "DISPATCH",
+    role: "IT Operations Specialist",
+    company: "Ottepolo Group",
+    department: "IT Operations",
+    location: "Managua, Nicaragua (Remote Support)",
+    duration: "Jul 2025 – Present",
+    postedDate: "2025",
+    reportingTo: "N/A",
+    roleType: "Full-Time",
+    points: 42,
+    updatedDaysAgo: 2,
+    version: "V.03",
+    tag: "CLOUD_OPS",
+    icon: "cloud",
+    description: "Manages and monitors IT infrastructure across hybrid cloud environments (Azure and AWS) — including VPNs, virtual machines, VPCs, database backups, and cloud migrations — keeping production systems highly available, performant, and secure.<br><br>Administers AWS network infrastructure for production, configuring subnets, firewalls, security groups, and ACLs to enforce segmentation and access control. Also manages QuickBooks Desktop and Online (user administration, server maintenance, and financial process automation) and supports Dial/VoIP services to sustain call center performance.<br><br>Owns identity and access management across Google Workspace, Zoho Suite, and Slack, and delivers end-user IT support, tracking and prioritizing tickets through Jira.",
+    references: [
+      "Hybrid Cloud Administration",
+      "Network Segmentation (AWS)",
+      "IAM",
+      "VoIP Support"
+    ],
+    keyTools: "Azure, AWS, QuickBooks, Jira, Google Workspace, Zoho, Slack"
+  },
+  {
+    id: "exp-3",
+    action: "EDIT",
+    role: "IT Support Technician",
+    company: "OCLINICALS",
+    department: "IT Support",
+    location: "Remote (Distributed Workforce)",
+    duration: "Nov 2023 – Dec 2024",
+    postedDate: "2023",
+    reportingTo: "N/A",
+    roleType: "Full-Time",
+    points: 24,
+    updatedDaysAgo: 200,
+    version: "V.02",
+    tag: "L1_SUPPORT",
+    icon: "support_agent",
+    description: "Provided L1 remote support for Windows-based environments, resolving software, hardware, and connectivity issues for a fully distributed workforce.<br><br>Configured and deployed essential tools — VPNs, CRM systems, and DialPad — for remote staff across multiple locations, and managed support tickets and user accounts (creation, permission updates, deactivation) across Windows Active Directory and Google Workspace.<br><br>Worked cross-functionally with internal teams to identify and resolve process inefficiencies through proper tech deployment and support.",
+    references: [
+      "Remote Support (L1)",
+      "Account & Access Management",
+      "Tool Deployment"
+    ],
+    keyTools: "Active Directory, Google Workspace, VPN, DialPad, CRM"
+  },
+  {
+    id: "exp-4",
+    action: "CREATED",
+    role: "Network Care Specialist",
+    company: "IBEX S.A. (Toast, Inc.)",
+    department: "Network / Technical Support",
+    location: "Managua, Nicaragua (Call Center)",
+    duration: "Jul 2022 – Jul 2023",
+    postedDate: "2022",
+    reportingTo: "N/A",
+    roleType: "Full-Time",
+    points: 50,
+    updatedDaysAgo: 450,
+    version: "V.01",
+    tag: "NETWORK_CARE",
+    icon: "router",
+    description: "Delivered technical support for POS systems, network devices, and hardware via voice and chat, minimizing downtime for restaurant operations across North America.<br><br>Diagnosed and resolved networking issues using Cisco Meraki, UniFi Networks, and a range of networking hardware including routers, access points, and switches. Collaborated cross-functionally to escalate critical incidents and improve support documentation and workflows.<br><br>Recognized as <strong>Top Performer – Networking Specialist of the Month (May 2023)</strong> for exceptional problem-solving and customer satisfaction.",
+    references: [
+      "POS Networking",
+      "Cisco Meraki/UniFi",
+      "Escalation Management"
+    ],
+    keyTools: "Cisco Meraki, UniFi Networks, POS Hardware",
+    achievement: "Top Performer – Networking Specialist of the Month (May 2023)"
+  },
+  {
+    id: "exp-5",
+    action: "CREATED",
+    role: "Systems Engineering Degree",
+    company: "Universidad Nacional Politécnica",
+    department: "EDUCATION",
+    location: "Managua, Nicaragua",
+    duration: "2020 – 2025",
+    postedDate: "2020",
+    reportingTo: "N/A",
+    roleType: "Education",
+    points: 100,
+    updatedDaysAgo: 1000,
+    version: "V.00",
+    tag: "EDUCATION",
+    icon: "school",
+    description: "Completed a comprehensive Systems Engineering degree program, building a strong foundation in software development, networking, and systems administration.<br><br>Served as a Computer Lab Assistant and peer mentor, providing technical guidance to students and maintaining lab infrastructure.<br><br>Completed a POS system capstone project, integrating point-of-sale hardware with custom software to streamline retail operations.",
+    references: [
+      "Systems Engineering",
+      "POS Capstone Project",
+      "Peer Mentorship"
+    ],
+    keyTools: "Networking, Software Development, Tech Support"
+  }
+];
+
+// Projects Dataset
+const PROJECTS = [
+  {
+    id: "proj-1",
+    status: "ACTIVE",
+    name: "Terminal Archive UI",
+    type: "WEB APP",
+    tech: "Vite · Tailwind · JS",
+    year: "2026",
+    tag: "OPEN SOURCE",
+    version: "V 1.0",
+    role: "Lead Designer & Developer",
+    client: "Personal",
+    stack: "HTML / JS / TailwindCSS",
+    repository: "https://github.com/jquint/terminal-archive",
+    liveUrl: "https://terminal-archive.vercel.app",
+    image: "https://lh3.googleusercontent.com/aida-public/AB6AXuC8a4Tu7Me48DiOipk6SWgojrn0PchdbO2teS3XBIeLT3TSAQfPVmsWrVvff9OTKVxJFdsRxjq9lWoOakRDJ5qvh07K6AYd7d75V27qST5L1HcvqfyjkPs3U7aZCBjBEavhgHYZGw3lrsbCUX6g5YXkPfTAuNyxOMaGF0KXQKxKVDHNIPhQT78oUQIhHyhuH5MF18_bLvkxWWuKkUnRmHe4sf5qjiJkqk-AV3uv29ij54G9Q8K8U9gh4jJx93cHhfRRX8tomy_V8WBE",
+    description: "A brutalist-minimalist portfolio system built using Google Stitch's Terminal Archive design system. Extracts design tokens directly via Stitch MCP API and compiles them into a live Tailwind configuration. Features an interactive work experience log with search, filtering, and a dedicated professional summary view.",
+    references: [
+      "https://stitch.google.com",
+      "https://github.com/jquint/terminal-archive"
+    ]
+  },
+  {
+    id: "proj-2",
+    status: "SHIPPED",
+    name: "Stitch Token Pipeline",
+    type: "TOOLING",
+    tech: "Python · MCP · JSON",
+    year: "2025",
+    tag: "INTERNAL",
+    version: "V 2.4",
+    role: "Systems Architect",
+    client: "Google / Stitch Team",
+    stack: "Python / REST / MCP",
+    repository: "https://github.com/jquint/stitch-token-pipeline",
+    liveUrl: "https://stitch.google.com/docs/tokens",
+    image: "https://lh3.googleusercontent.com/aida-public/AB6AXuC8a4Tu7Me48DiOipk6SWgojrn0PchdbO2teS3XBIeLT3TSAQfPVmsWrVvff9OTKVxJFdsRxjq9lWoOakRDJ5qvh07K6AYd7d75V27qST5L1HcvqfyjkPs3U7aZCBjBEavhgHYZGw3lrsbCUX6g5YXkPfTAuNyxOMaGF0KXQKxKVDHNIPhQT78oUQIhHyhuH5MF18_bLvkxWWuKkUnRmHe4sf5qjiJkqk-AV3uv29ij54G9Q8K8U9gh4jJx93cHhfRRX8tomy_V8WBE",
+    description: "Automated design token extraction and transformation pipeline connecting Figma sources to production Tailwind/CSS-in-JS configs via the Stitch MCP API. Reduced design-to-code handoff from 3 days to under 20 minutes. Handles semantic layering, dark mode variants, and multi-brand token scoping.",
+    references: [
+      "https://stitch.google.com/docs/api",
+      "https://tokens.studio"
+    ]
+  },
+  {
+    id: "proj-3",
+    status: "WIP",
+    name: "ERP Tornillo Flojo",
+    type: "WEB APP",
+    tech: "Next.js · Supabase · Tailwind",
+    year: "2024",
+    tag: "CLIENT",
+    version: "V 0.8",
+    role: "Full-Stack Developer",
+    client: "El Tornillo Flojo, Nicaragua",
+    stack: "Next.js / Supabase / TailwindCSS",
+    repository: "https://github.com/jquint/tornillo-erp",
+    liveUrl: "https://erp.tornilloflojo.com",
+    image: "https://lh3.googleusercontent.com/aida-public/AB6AXuC8a4Tu7Me48DiOipk6SWgojrn0PchdbO2teS3XBIeLT3TSAQfPVmsWrVvff9OTKVxJFdsRxjq9lWoOakRDJ5qvh07K6AYd7d75V27qST5L1HcvqfyjkPs3U7aZCBjBEavhgHYZGw3lrsbCUX6g5YXkPfTAuNyxOMaGF0KXQKxKVDHNIPhQT78oUQIhHyhuH5MF18_bLvkxWWuKkUnRmHe4sf5qjiJkqk-AV3uv29ij54G9Q8K8U9gh4jJx93cHhfRRX8tomy_V8WBE",
+    description: "Full-featured inventory and POS management ERP for a hardware retail business in Granada, Nicaragua. Built on the Granada Colonial Modern design system. Features real-time stock tracking, multi-location warehouse management, supplier purchase orders, and a POS touchscreen interface optimized for busy retail environments.",
+    references: [
+      "https://supabase.com",
+      "https://nextjs.org"
+    ]
+  },
+  {
+    id: "proj-4",
+    status: "SHIPPED",
+    name: "Chiropractic Booking Quiz",
+    type: "WEB APP",
+    tech: "React · CSS Modules",
+    year: "2024",
+    tag: "CLIENT",
+    version: "V 1.2",
+    role: "Frontend Developer",
+    client: "Private Clinic",
+    stack: "React / CSS Modules / Vite",
+    repository: "https://github.com/jquint/chiro-booking",
+    liveUrl: "https://booking.chiro-clinic.com",
+    image: "https://lh3.googleusercontent.com/aida-public/AB6AXuC8a4Tu7Me48DiOipk6SWgojrn0PchdbO2teS3XBIeLT3TSAQfPVmsWrVvff9OTKVxJFdsRxjq9lWoOakRDJ5qvh07K6AYd7d75V27qST5L1HcvqfyjkPs3U7aZCBjBEavhgHYZGw3lrsbCUX6g5YXkPfTAuNyxOMaGF0KXQKxKVDHNIPhQT78oUQIhHyhuH5MF18_bLvkxWWuKkUnRmHe4sf5qjiJkqk-AV3uv29ij54G9Q8K8U9gh4jJx93cHhfRRX8tomy_V8WBE",
+    description: "Interactive patient intake and appointment booking quiz for a chiropractic clinic. Built using the Serene Alignment design system from Google Stitch. Multi-step form with conditional logic routes patients to the correct specialist type based on their answers. Integrated with a calendar booking API.",
+    references: [
+      "https://cal.com",
+      "https://react.dev"
+    ]
+  },
+  {
+    id: "proj-5",
+    status: "ARCHIVED",
+    name: "Airbnb Search Redesign",
+    type: "DESIGN",
+    tech: "Figma · Prototyping",
+    year: "2020",
+    tag: "INTERNAL",
+    version: "V 3.1",
+    role: "Lead UX Designer",
+    client: "Airbnb",
+    stack: "Figma / A/B Testing",
+    repository: "N/A",
+    liveUrl: "https://airbnb.design",
+    image: "https://lh3.googleusercontent.com/aida-public/AB6AXuC8a4Tu7Me48DiOipk6SWgojrn0PchdbO2teS3XBIeLT3TSAQfPVmsWrVvff9OTKVxJFdsRxjq9lWoOakRDJ5qvh07K6AYd7d75V27qST5L1HcvqfyjkPs3U7aZCBjBEavhgHYZGw3lrsbCUX6g5YXkPfTAuNyxOMaGF0KXQKxKVDHNIPhQT78oUQIhHyhuH5MF18_bLvkxWWuKkUnRmHe4sf5qjiJkqk-AV3uv29ij54G9Q8K8U9gh4jJx93cHhfRRX8tomy_V8WBE",
+    description: "End-to-end redesign of the Airbnb global search experience for web and native mobile. Led a team of 4 designers through research, wireframing, high-fidelity Figma prototyping, and A/B test rollout. Final design improved booking conversion rates by 4.2% globally.",
+    references: [
+      "https://airbnb.design/search-redesign",
+      "https://airbnb.com/release-notes"
+    ]
+  }
+];
+
+// Catalogue Dataset
+const CATALOGUE_DATA = [
+  {
+    id: "cat-1",
+    name: "SYSTEM_ALPHA",
+    status: "ACTIVE",
+    category: "TOOLING",
+    subLabel: "DIAGRAM / SCHEMATIC",
+    image: "https://lh3.googleusercontent.com/aida-public/AB6AXuCaik868nE0fI35xYq4orccDUQvnwEqYUjuJGLQTftXCCaiOEWTGIFeJ2Dzr4xIZ8PY3P3iQ-8-1H6FJc-nTzv8DHqbkA4x-0yWA90YZx240W8gvt2aPA6sjwa_-bzvmn3k-1SI14KasZF1IFaaWB8xwNG5Qwhov5NXfNd7cSzPuCWR-_aUngLyZpoUO-vRlqCiOEmh9j8mWohcrOHKa1ouiVv9pVPlcug1or6ffvYwf8IdF56jlGdrDZGdadMbNseLp00Fpy8sWctq"
+  },
+  {
+    id: "cat-2",
+    name: "PROJECT_HYDRA",
+    status: "ARCHIVED",
+    category: "DESIGN",
+    subLabel: "STRUCTURE / FORM",
+    image: "https://lh3.googleusercontent.com/aida-public/AB6AXuALJTGtE-Axt0HxhgWgowJpgHK0Emgi9l7oqGPwaUfpodg4QiRHgJwMumJIicp0QAxdXhZelpd-dJqE3Hnkt8llOZm-nIVWwkKyBie8mjIIeCP5vCDgr1jPGtGq9H6xVfefscZztdu1vJ7qXhmx4nWlAd1Io2NYyRPnvvMnGIhOvIn8cyGOHWd2tKHs-LfxuQKNbP7Z5pAhCvd63rCrvZQq2L03MVb0BtGp2tHD1Eebkx-uLEfudOHLB7QqlzydZy3DnipnKmYpTzXY"
+  },
+  {
+    id: "cat-3",
+    name: "TERRA_PRIME",
+    status: "BETA",
+    category: "WEB APP",
+    subLabel: "TOPOGRAPHY / MAP",
+    image: "https://lh3.googleusercontent.com/aida-public/AB6AXuD1FjQQUmNo_pbxtxLLVfdnMsnGzRUvSzbg3q4aNlA1F1jv9m8DqSYsrkHKlFhaIXPhg4o7yIjIIdOdyipeHmF5wDAb9vPlwj0DQzDK8HXGCZKeKRpua7mV4u5QYfklFNSWTajUJwkZ-9TZyBlSScJQLFfM0RaeP7QoWttd3OBasxNeFh19xAruvJzl8QuuzIwORsabe9T_BjAzPRNXR0btpCbyKquqKaWx6pa27_bHOckKzPbJCRUrziCnM9FWVF13kdUK4BpKuJma"
+  },
+  {
+    id: "cat-4",
+    name: "NODE_NEXUS",
+    status: "ACTIVE",
+    category: "TOOLING",
+    subLabel: "HARDWARE / LOGIC",
+    image: "https://lh3.googleusercontent.com/aida-public/AB6AXuAyBuwDE77Ox3zrO_VVMJV-CtuCE-BPyZ_qurbAj6wTeqqQs-OYOVT0n0HGkgKsUD3Ln3kFvwhakqmA-Bvan3bWUL5eI73xukYDAYkEgkNENN4Aawrur_qhHjv5xM2vLZsyXJCaqrOlR73KvoAJpPn0aiF7QReHlGyLam5bCP_q4fO3ywtTILo6mqYtA5fyIjW1ospxzgKi2Bw_KJzD12_v0im-capUjq6V54UeidmSj3rpyXF4hF4kRRv00U6HJfxvUy-Qp1frhmPJ"
+  },
+  {
+    id: "cat-5",
+    name: "VECTOR_NULL",
+    status: "DRAFT",
+    category: "DESIGN",
+    subLabel: "ABSTRACTION / UI",
+    image: "https://lh3.googleusercontent.com/aida-public/AB6AXuDsSzTssCzb1kzH1i0M_-hQmIPLhVQI7-0DuHpInhtZndMVrEQXliBV7JgQ82SKwLw0RfxPBRSsWLqXCk5BQb1bV17P9eV4yG0L2mBXFYsgv_Ual1tNZrsondnhLL2yJ9lF5pOOhU10N1U49yFXpwx7sODtBXT1UbPBkE-iCCW-4W6FkdAfo9CWr90lQBBF_8hKtUeTiuKG-VSe1crwL2gFqOymggO31CBxcJQBuzrWKapcCRs7XDwVvOzvvIDK66Pik7_DLA60-a2Q"
+  },
+  {
+    id: "cat-6",
+    name: "DATA_VOID",
+    status: "NULL",
+    category: "UNKNOWN",
+    subLabel: "UNKNOWN / PENDING",
+    image: ""
+  },
+  {
+    id: "cat-7",
+    name: "CORE_MATRIX",
+    status: "ACTIVE",
+    category: "TOOLING",
+    subLabel: "ALGORITHM / DATA",
+    image: "https://lh3.googleusercontent.com/aida-public/AB6AXuAyBuwDE77Ox3zrO_VVMJV-CtuCE-BPyZ_qurbAj6wTeqqQs-OYOVT0n0HGkgKsUD3Ln3kFvwhakqmA-Bvan3bWUL5eI73xukYDAYkEgkNENN4Aawrur_qhHjv5xM2vLZsyXJCaqrOlR73KvoAJpPn0aiF7QReHlGyLam5bCP_q4fO3ywtTILo6mqYtA5fyIjW1ospxzgKi2Bw_KJzD12_v0im-capUjq6V54UeidmSj3rpyXF4hF4kRRv00U6HJfxvUy-Qp1frhmPJ"
+  },
+  {
+    id: "cat-8",
+    name: "PHANTOM_BETA",
+    status: "BETA",
+    category: "WEB APP",
+    subLabel: "PROTOTYPE / UI",
+    image: "https://lh3.googleusercontent.com/aida-public/AB6AXuALJTGtE-Axt0HxhgWgowJpgHK0Emgi9l7oqGPwaUfpodg4QiRHgJwMumJIicp0QAxdXhZelpd-dJqE3Hnkt8llOZm-nIVWwkKyBie8mjIIeCP5vCDgr1jPGtGq9H6xVfefscZztdu1vJ7qXhmx4nWlAd1Io2NYyRPnvvMnGIhOvIn8cyGOHWd2tKHs-LfxuQKNbP7Z5pAhCvd63rCrvZQq2L03MVb0BtGp2tHD1Eebkx-uLEfudOHLB7QqlzydZy3DnipnKmYpTzXY"
+  }
+];
+
+// App State
+let activeView = "INDEX"; // INDEX, CATALOGUE, PROJECTS, CONTRIBUTIONS, CERTIFICATIONS, PROFESSIONAL_SUMMARY, PROJECT_SUMMARY
+let selectedExperienceId = "exp-1";
+let selectedProjectId = "proj-1";
+let searchQuery = "";
+let projectSearchQuery = "";
+let catalogueSearchQuery = "";
+let selectedFilter = "ALL"; // ALL, EDIT, CREATED, DISPATCH
+let selectedProjectFilter = "ALL"; // ALL, ACTIVE, SHIPPED, WIP, ARCHIVED
+let selectedCatalogueFilter = "ALL";
+let catalogueSortDesc = true;
+let maxVisibleRows = 5;
+let maxVisibleProjects = 4;
+let cataloguePage = 1;
+const CATALOGUE_ITEMS_PER_PAGE = 6;
+
+// DOM Elements
+const changelogContainer = document.getElementById("changelog-container");
+const detailContainer = document.getElementById("detail-container");
+const searchInput = document.getElementById("search-input");
+const loadMoreBtn = document.getElementById("load-more-btn");
+const filterTabs = document.querySelectorAll("[data-filter]");
+const drawerToggle = document.getElementById("drawer-toggle");
+const drawerToggleClose = document.getElementById("drawer-toggle-close");
+const navDrawer = document.getElementById("nav-drawer");
+const navLinks = document.querySelectorAll("[data-view]");
+const themeToggle = document.getElementById("theme-toggle");
+const settingsPanel = document.getElementById("settings-panel");
+const mainIndexContent = document.getElementById("main-index-content");
+const professionalSummaryPanel = document.getElementById("professional-summary-panel");
+const projectsPanel = document.getElementById("projects-panel");
+const projectSummaryPanel = document.getElementById("project-summary-panel");
+const cataloguePanel = document.getElementById("catalogue-panel");
+const viewTitle = document.getElementById("view-title");
+
+// Render Changelog Table Rows
+function renderChangelog() {
+  if (!changelogContainer) return;
+  changelogContainer.innerHTML = "";
+
+  // Filter experiences
+  const filtered = EXPERIENCES.filter(exp => {
+    // Category filter
+    if (selectedFilter !== "ALL" && exp.action !== selectedFilter) return false;
+    // Search query
+    if (searchQuery) {
+      const q = searchQuery.toLowerCase();
+      return (
+        exp.role.toLowerCase().includes(q) ||
+        exp.company.toLowerCase().includes(q) ||
+        exp.department.toLowerCase().includes(q) ||
+        exp.tag.toLowerCase().includes(q)
+      );
+    }
+    return true;
+  });
+
+  if (filtered.length === 0) {
+    changelogContainer.innerHTML = `
+      <div class="p-md text-center text-on-surface-variant font-mono">
+        NO RECORDS FOUND FOR FILTER: "${selectedFilter}" SEARCH: "${searchQuery}"
+      </div>
+    `;
+    if (loadMoreBtn) loadMoreBtn.style.display = "none";
+    return;
+  }
+
+  // Slice visible rows
+  const visible = filtered.slice(0, maxVisibleRows);
+
+  visible.forEach(exp => {
+    const isSelected = exp.id === selectedExperienceId;
+    const row = document.createElement("div");
+    
+    // Class names based on state
+    row.className = `flex flex-col sm:flex-row sm:items-center py-sm brutalist-border-b cursor-pointer px-xs transition-colors duration-100 ${
+      isSelected 
+        ? "bg-surface-container-highest font-bold" 
+        : "brutalist-row group hover:bg-surface-container"
+    }`;
+    
+    // Action tag styles
+    const actionTagClass = exp.action === "DISPATCH"
+      ? "bg-primary text-on-primary text-center px-1 font-label-mono-sm uppercase tracking-wider w-16"
+      : "text-on-surface-variant font-label-mono-sm uppercase w-16";
+
+    row.innerHTML = `
+      <div class="flex items-center gap-md w-full sm:w-1/3 mb-xs sm:mb-0">
+        <span class="${actionTagClass}">${exp.action}</span>
+        <span class="truncate ${isSelected ? "text-primary" : "group-hover:text-primary"}">${exp.role}</span>
+      </div>
+      <div class="flex items-center justify-between w-full sm:w-2/3 text-sm">
+        <span class="text-secondary truncate pr-sm">${exp.company}</span>
+        <div class="flex items-center gap-sm text-label-mono-sm font-label-mono-sm text-on-surface-variant whitespace-nowrap">
+          <span class="bg-primary text-on-primary px-1 text-[9px] uppercase tracking-wider">${exp.tag}</span>
+          <span>${exp.postedDate}</span>
+          <span class="hidden sm:inline">${exp.version}</span>
+        </div>
+      </div>
+    `;
+
+    row.addEventListener("click", () => {
+      selectedExperienceId = exp.id;
+      // Navigate to the Professional Summary view
+      showProfessionalSummary();
+    });
+
+    changelogContainer.appendChild(row);
+  });
+
+  // Load more button visibility
+  if (loadMoreBtn) {
+    if (filtered.length > maxVisibleRows) {
+      loadMoreBtn.style.display = "block";
+    } else {
+      loadMoreBtn.style.display = "none";
+    }
+  }
+}
+
+// Render Job Details Panel
+function renderDetails() {
+  if (!detailContainer) return;
+  
+  const exp = EXPERIENCES.find(e => e.id === selectedExperienceId) || EXPERIENCES[0];
+  if (!exp) return;
+
+  const refItems = exp.references
+    .map(ref => `
+      <li class="border-b border-surface-container-highest pb-sm">
+        <span class="font-mono text-xs truncate block text-on-surface-variant uppercase">${ref}</span>
+      </li>
+    `).join("");
+
+  detailContainer.innerHTML = `
+    <!-- Left/Top Content: Job Description -->
+    <article class="flex-grow md:w-2/3">
+      <header class="mb-lg pb-md border-b border-primary flex justify-between items-end">
+        <div>
+          <div class="flex items-center gap-sm mb-sm text-surface-tint">
+            <div class="flex flex-col items-center group">
+              <button id="upvote-btn" class="flex flex-col items-center group-hover:-translate-y-0.5 transition-transform" aria-label="Upvote">
+                <span class="material-symbols-outlined text-sm" data-icon="arrow_drop_up">arrow_drop_up</span>
+              </button>
+              <span id="points-display" class="text-label-mono-sm font-label-mono-sm font-bold">${exp.points}</span>
+              <button id="downvote-btn" class="flex flex-col items-center group-hover:translate-y-0.5 transition-transform" aria-label="Downvote">
+                <span class="material-symbols-outlined text-sm" data-icon="arrow_drop_down">arrow_drop_down</span>
+              </button>
+            </div>
+            <span class="text-meta-data font-meta-data uppercase tracking-widest ml-sm">POINTS : UPDATED ${exp.updatedDaysAgo} DAYS AGO</span>
+          </div>
+          <h2 class="text-display-lg font-display-lg text-primary m-0">${exp.role}</h2>
+        </div>
+        <div class="flex items-center border border-primary px-2 py-1 cursor-pointer hover:bg-surface-container-highest transition-colors">
+          <span class="text-label-mono-sm font-label-mono-sm uppercase text-primary">${exp.version}</span>
+        </div>
+      </header>
+      
+      <div class="prose max-w-none text-body-md font-body-md text-on-surface space-y-4 mb-xl">
+        <p><span class="bg-surface-container-highest px-1 font-bold">${exp.company}</span> <br><br> ${exp.description}</p>
+      </div>
+
+      <section class="border-t border-primary pt-md">
+        <h3 class="text-headline-md font-headline-md text-primary mb-md">RELATED CONCEPTS</h3>
+        <ul class="space-y-sm text-body-md font-body-md">
+          ${refItems}
+        </ul>
+        <div class="mt-md flex justify-end">
+          <a href="mailto:jquint@example.com" class="flex items-center gap-xs text-label-mono-sm font-label-mono-sm text-primary hover:bg-surface-container-highest px-md py-sm border border-primary transition-colors brutalist-button group">
+            <span class="material-symbols-outlined text-[14px]" data-icon="mail">mail</span>
+            CONTACT JURGEN
+          </a>
+        </div>
+      </section>
+    </article>
+
+    <!-- Right/Bottom Content: Metadata Sidebar -->
+    <aside class="md:w-1/3 flex flex-col gap-lg">
+      <!-- Visual Anchor / Header Image -->
+      <div class="border border-primary bg-surface-container-lowest p-md flex items-center justify-center min-h-[300px] hover:bg-surface-container transition-colors duration-200">
+        ${exp.icon 
+          ? `<span class="material-symbols-outlined text-[120px] text-primary" data-icon="${exp.icon}">${exp.icon}</span>`
+          : `<img alt="Role Graphic" class="max-w-full max-h-full object-contain mix-blend-multiply" src="${exp.image}">`
+        }
+      </div>
+      <!-- Metadata Table -->
+      <div class="border border-primary border-b-0 text-meta-data font-meta-data uppercase text-primary">
+        <div class="bg-primary text-on-primary p-sm font-label-mono-bold">
+          METADATA
+        </div>
+        <div class="flex justify-between items-center p-sm border-b border-primary hover:bg-surface-container transition-colors">
+          <span class="font-bold">COMPANY</span>
+          <span class="text-right w-2/3">${exp.company.toUpperCase()}</span>
+        </div>
+        <div class="flex justify-between items-center p-sm border-b border-primary hover:bg-surface-container transition-colors">
+          <span class="font-bold">ROLE TYPE</span>
+          <span class="text-right w-2/3">${exp.roleType}</span>
+        </div>
+        <div class="flex justify-between items-center p-sm border-b border-primary hover:bg-surface-container transition-colors">
+          <span class="font-bold">LOCATION</span>
+          <span class="text-right w-2/3">${exp.location}</span>
+        </div>
+        <div class="flex justify-between items-center p-sm border-b border-primary hover:bg-surface-container transition-colors">
+          <span class="font-bold">DURATION</span>
+          <span class="text-right w-2/3">${exp.duration}</span>
+        </div>
+        <div class="flex justify-between items-center p-sm border-b border-primary hover:bg-surface-container transition-colors">
+          <span class="font-bold">DEPARTMENT</span>
+          <span class="text-right w-2/3">${exp.department}</span>
+        </div>
+        ${exp.keyTools ? `
+        <div class="flex justify-between items-center p-sm border-b border-primary hover:bg-surface-container transition-colors">
+          <span class="font-bold">KEY TOOLS</span>
+          <span class="text-right w-2/3">${exp.keyTools}</span>
+        </div>
+        ` : ''}
+        ${exp.achievement ? `
+        <div class="flex justify-between items-center p-sm border-b border-primary hover:bg-surface-container transition-colors">
+          <span class="font-bold">ACHIEVEMENT</span>
+          <span class="text-right w-2/3">${exp.achievement}</span>
+        </div>
+        ` : ''}
+        
+        <div class="bg-primary text-on-primary p-sm font-label-mono-bold border-b border-primary mt-md">
+          CREATOR
+        </div>
+        <div class="flex justify-between items-end p-sm border-b border-primary hover:bg-surface-container transition-colors">
+          <div class="flex items-center gap-xs">
+            <span>system</span>
+            <span class="bg-primary text-on-primary px-1 text-[8px] font-bold">AUTO</span>
+          </div>
+          <div class="text-right flex flex-col text-[9px] lowercase">
+            <span>at datetime ${exp.postedDate}</span>
+            <span>08:08</span>
+          </div>
+        </div>
+      </div>
+      
+    </aside>
+  `;
+
+  // Attach Upvote/Downvote Listeners
+  const upvoteBtn = document.getElementById("upvote-btn");
+  const downvoteBtn = document.getElementById("downvote-btn");
+  const pointsDisplay = document.getElementById("points-display");
+
+  upvoteBtn?.addEventListener("click", () => {
+    exp.points++;
+    if (pointsDisplay) pointsDisplay.textContent = exp.points;
+  });
+
+  downvoteBtn?.addEventListener("click", () => {
+    if (exp.points > 0) {
+      exp.points--;
+      if (pointsDisplay) pointsDisplay.textContent = exp.points;
+    }
+  });
+
+  // Back to Index button
+  const backBtn = document.getElementById("back-to-index-btn");
+  backBtn?.addEventListener("click", () => {
+    setView("INDEX");
+  });
+}
+
+// Show Professional Summary panel for selected experience
+function showProfessionalSummary() {
+  activeView = "PROFESSIONAL_SUMMARY";
+  if (mainIndexContent) mainIndexContent.style.display = "none";
+  if (settingsPanel) settingsPanel.style.display = "none";
+  if (professionalSummaryPanel) professionalSummaryPanel.classList.remove("hidden");
+  if (projectsPanel) projectsPanel.classList.add("hidden");
+  if (projectSummaryPanel) projectSummaryPanel.classList.add("hidden");
+  if (cataloguePanel) cataloguePanel.classList.add("hidden");
+  if (viewTitle) viewTitle.textContent = "PROFESSIONAL SUMMARY";
+  renderDetails();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ─── PROJECTS ───────────────────────────────────────────────────────────────
+
+// Render the Projects table
+function renderProjectsTable() {
+  const container = document.getElementById("projects-container");
+  const loadMoreBtn = document.getElementById("projects-load-more-btn");
+  if (!container) return;
+  container.innerHTML = "";
+
+  const statusColors = {
+    ACTIVE:   "bg-primary text-on-primary",
+    SHIPPED:  "bg-surface-container text-primary border border-primary",
+    WIP:      "bg-surface-container-highest text-primary",
+    ARCHIVED: "text-on-surface-variant",
+  };
+
+  const filtered = PROJECTS.filter(p => {
+    if (selectedProjectFilter !== "ALL" && p.status !== selectedProjectFilter) return false;
+    if (projectSearchQuery) {
+      const q = projectSearchQuery.toLowerCase();
+      return (
+        p.name.toLowerCase().includes(q) ||
+        p.type.toLowerCase().includes(q) ||
+        p.tech.toLowerCase().includes(q) ||
+        p.client.toLowerCase().includes(q)
+      );
+    }
+    return true;
+  });
+
+  if (filtered.length === 0) {
+    container.innerHTML = `<div class="p-md text-center text-on-surface-variant font-mono">NO PROJECTS FOUND FOR CURRENT FILTER.</div>`;
+    if (loadMoreBtn) loadMoreBtn.style.display = "none";
+    return;
+  }
+
+  const visible = filtered.slice(0, maxVisibleProjects);
+  visible.forEach(proj => {
+    const isSelected = proj.id === selectedProjectId;
+    const row = document.createElement("div");
+    const tagCls = statusColors[proj.status] || "text-on-surface-variant";
+    row.className = `flex flex-col sm:flex-row sm:items-center py-sm brutalist-border-b cursor-pointer px-xs transition-colors duration-100 ${
+      isSelected ? "bg-surface-container-highest font-bold" : "brutalist-row group hover:bg-surface-container"
+    }`;
+    row.innerHTML = `
+      <div class="flex items-center gap-md w-full sm:w-1/3 mb-xs sm:mb-0">
+        <span class="text-label-mono-sm font-label-mono-sm uppercase px-1 ${tagCls} whitespace-nowrap">${proj.status}</span>
+        <span class="truncate ${isSelected ? "text-primary" : "group-hover:text-primary"}">${proj.name}</span>
+      </div>
+      <div class="flex items-center justify-between w-full sm:w-2/3 text-sm">
+        <span class="text-secondary truncate pr-sm">${proj.tech}</span>
+        <div class="flex items-center gap-sm text-label-mono-sm font-label-mono-sm text-on-surface-variant whitespace-nowrap">
+          <span class="bg-primary text-on-primary px-1 text-[9px] uppercase tracking-wider">${proj.tag}</span>
+          <span>${proj.type}</span>
+          <span class="hidden sm:inline">${proj.version}</span>
+        </div>
+      </div>
+    `;
+    row.addEventListener("click", () => {
+      selectedProjectId = proj.id;
+      showProjectSummary();
+    });
+    container.appendChild(row);
+  });
+
+  if (loadMoreBtn) {
+    loadMoreBtn.style.display = filtered.length > maxVisibleProjects ? "block" : "none";
+  }
+}
+
+// Render the Project Detail / Summary panel
+function renderProjectDetail() {
+  const container = document.getElementById("project-detail-container");
+  if (!container) return;
+
+  const proj = PROJECTS.find(p => p.id === selectedProjectId) || PROJECTS[0];
+  if (!proj) return;
+
+  const refItems = proj.references
+    .map(ref => `
+      <li class="border-b border-surface-container-highest pb-sm">
+        <a class="underline hover:text-primary-container font-mono text-xs truncate block" href="${ref}" target="_blank" rel="noopener noreferrer">${ref}</a>
+      </li>
+    `).join("");
+
+  container.innerHTML = `
+    <!-- Left: Project Description -->
+    <article class="flex-grow md:w-2/3">
+      <header class="mb-lg pb-md border-b border-primary flex justify-between items-end">
+        <div>
+          <span class="text-meta-data font-meta-data uppercase tracking-widest text-on-surface-variant">${proj.type} · ${proj.year}</span>
+          <h2 class="text-display-lg font-display-lg text-primary m-0 mt-xs">${proj.name}</h2>
+        </div>
+        <div class="flex items-center border border-primary px-2 py-1">
+          <span class="text-label-mono-sm font-label-mono-sm uppercase text-primary">${proj.version}</span>
+        </div>
+      </header>
+
+      <div class="prose max-w-none text-body-md font-body-md text-on-surface space-y-4 mb-xl">
+        <p>${proj.description}</p>
+      </div>
+
+      <section class="border-t border-primary pt-md">
+        <h3 class="text-headline-md font-headline-md text-primary mb-md">REFERENCES</h3>
+        <ul class="space-y-sm text-body-md font-body-md">${refItems}</ul>
+        <div class="mt-md flex items-center gap-md">
+          ${proj.liveUrl && proj.liveUrl !== 'N/A' ? `
+            <a href="${proj.liveUrl}" target="_blank" rel="noopener noreferrer"
+               class="flex items-center gap-xs px-md py-sm border border-primary font-label-mono-bold text-label-mono-bold uppercase hover:bg-primary hover:text-on-primary transition-colors">
+              <span class="material-symbols-outlined text-sm">open_in_new</span>
+              LIVE SITE
+            </a>` : ""}
+          ${proj.repository && proj.repository !== 'N/A' ? `
+            <a href="${proj.repository}" target="_blank" rel="noopener noreferrer"
+               class="flex items-center gap-xs px-md py-sm border border-primary font-label-mono-bold text-label-mono-bold uppercase hover:bg-primary hover:text-on-primary transition-colors">
+              <span class="material-symbols-outlined text-sm">code</span>
+              REPOSITORY
+            </a>` : ""}
+        </div>
+      </section>
+    </article>
+
+    <!-- Right: Metadata Sidebar -->
+    <aside class="md:w-1/3 flex flex-col gap-lg">
+      <div class="border border-primary bg-surface-container-lowest p-md flex items-center justify-center min-h-[240px] hover:bg-surface-container transition-colors duration-200">
+        <img alt="Project preview" class="max-w-full max-h-full object-contain mix-blend-multiply" src="${proj.image}">
+      </div>
+      <div class="border border-primary border-b-0 text-meta-data font-meta-data uppercase text-primary">
+        <div class="bg-primary text-on-primary p-sm font-label-mono-bold">PROJECT METADATA</div>
+        <div class="flex justify-between items-center p-sm border-b border-primary hover:bg-surface-container transition-colors">
+          <span class="font-bold">CLIENT</span><span>${proj.client}</span>
+        </div>
+        <div class="flex justify-between items-center p-sm border-b border-primary hover:bg-surface-container transition-colors">
+          <span class="font-bold">ROLE</span><span>${proj.role}</span>
+        </div>
+        <div class="flex justify-between items-center p-sm border-b border-primary hover:bg-surface-container transition-colors">
+          <span class="font-bold">STACK</span><span>${proj.stack}</span>
+        </div>
+        <div class="flex justify-between items-center p-sm border-b border-primary hover:bg-surface-container transition-colors">
+          <span class="font-bold">TYPE</span><span>${proj.type}</span>
+        </div>
+        <div class="flex justify-between items-center p-sm border-b border-primary hover:bg-surface-container transition-colors">
+          <span class="font-bold">STATUS</span><span>${proj.status}</span>
+        </div>
+        <div class="flex justify-between items-center p-sm border-b border-primary hover:bg-surface-container transition-colors">
+          <span class="font-bold">YEAR</span><span>${proj.year}</span>
+        </div>
+      </div>
+    </aside>
+  `;
+
+  // Wire Back to Projects button
+  const backBtn = document.getElementById("back-to-projects-btn");
+  backBtn?.addEventListener("click", () => setView("PROJECTS"));
+}
+
+// ─── CATALOGUE ──────────────────────────────────────────────────────────────
+
+// Render the Catalogue Grid
+function renderCatalogueGrid() {
+  const grid = document.getElementById("catalogue-grid");
+  const countLabel = document.getElementById("catalogue-count");
+  const pagination = document.getElementById("catalogue-pagination");
+  const pageDisplay = document.getElementById("catalogue-page-display");
+  const prevBtn = document.getElementById("catalogue-prev-btn");
+  const nextBtn = document.getElementById("catalogue-next-btn");
+  if (!grid) return;
+  grid.innerHTML = "";
+
+  // 1. Filter
+  let filtered = CATALOGUE_DATA.filter(item => {
+    if (selectedCatalogueFilter !== "ALL" && item.category !== selectedCatalogueFilter) return false;
+    if (catalogueSearchQuery) {
+      const q = catalogueSearchQuery.toLowerCase();
+      return (
+        item.name.toLowerCase().includes(q) ||
+        item.status.toLowerCase().includes(q) ||
+        item.subLabel.toLowerCase().includes(q) ||
+        item.category.toLowerCase().includes(q)
+      );
+    }
+    return true;
+  });
+
+  // 2. Sort
+  filtered.sort((a, b) => {
+    if (catalogueSortDesc) {
+      return b.name.localeCompare(a.name);
+    } else {
+      return a.name.localeCompare(b.name);
+    }
+  });
+
+  if (countLabel) countLabel.textContent = `${filtered.length} RECORDS FOUND`;
+
+  if (filtered.length === 0) {
+    grid.innerHTML = `<div class="col-span-1 sm:col-span-2 lg:col-span-3 p-md text-center text-on-surface-variant font-mono">NO CATALOGUE RECORDS FOUND.</div>`;
+    if (pagination) pagination.classList.add("hidden");
+    return;
+  }
+
+  // 3. Paginate
+  const totalPages = Math.ceil(filtered.length / CATALOGUE_ITEMS_PER_PAGE);
+  if (cataloguePage > totalPages) cataloguePage = totalPages;
+  if (cataloguePage < 1) cataloguePage = 1;
+  const startIndex = (cataloguePage - 1) * CATALOGUE_ITEMS_PER_PAGE;
+  const visible = filtered.slice(startIndex, startIndex + CATALOGUE_ITEMS_PER_PAGE);
+
+  // 4. Render
+  visible.forEach((item, index) => {
+    const isFirstInRowLg = index % 3 === 0;
+    const isLastInRowLg = index % 3 === 2;
+    const isFirstInRowSm = index % 2 === 0;
+    
+    // Compute border classes carefully to match the brutalist grid aesthetic
+    let borderCls = "brutalist-border-b ";
+    borderCls += "brutalist-border-r "; // Default all have right border
+    if (isLastInRowLg) borderCls += "lg:brutalist-border-r-0 ";
+    if (!isFirstInRowSm && (index % 2 !== 0)) borderCls += "sm:brutalist-border-r-0 lg:brutalist-border-r ";
+
+    const imageHtml = item.image 
+      ? `<img class="w-full h-full object-cover grayscale mix-blend-multiply opacity-80 group-hover:opacity-100 transition-opacity" src="${item.image}" alt="${item.name}">`
+      : `<span class="font-label-mono-bold text-label-mono-bold text-surface-tint uppercase text-center p-4">AWAITING_DATA<br/>STREAM</span>`;
+
+    const statusBg = item.status === "NULL" ? "bg-surface-variant text-on-surface-variant border border-on-surface-variant" : "bg-primary text-on-primary";
+
+    grid.innerHTML += `
+      <article class="bg-surface p-sm flex flex-col group ${borderCls}">
+        <div class="aspect-square bg-surface-container-highest mb-sm relative overflow-hidden brutalist-border flex items-center justify-center">
+          ${imageHtml}
+        </div>
+        <div class="flex flex-col gap-1">
+          <div class="flex justify-between items-center">
+            <h3 class="font-label-mono-bold text-label-mono-bold uppercase truncate pr-2">${item.name}</h3>
+            <span class="${statusBg} px-1 py-0.5 font-meta-data text-meta-data uppercase whitespace-nowrap">${item.status}</span>
+          </div>
+          <p class="font-label-mono-sm text-label-mono-sm text-surface-tint truncate">${item.subLabel}</p>
+        </div>
+      </article>
+    `;
+  });
+
+  // 5. Update Pagination UI
+  if (totalPages > 1) {
+    if (pagination) pagination.classList.remove("hidden");
+    if (pageDisplay) pageDisplay.textContent = cataloguePage;
+    if (prevBtn) {
+      if (cataloguePage === 1) prevBtn.classList.add("opacity-50", "pointer-events-none");
+      else prevBtn.classList.remove("opacity-50", "pointer-events-none");
+    }
+    if (nextBtn) {
+      if (cataloguePage === totalPages) nextBtn.classList.add("opacity-50", "pointer-events-none");
+      else nextBtn.classList.remove("opacity-50", "pointer-events-none");
+    }
+  } else {
+    if (pagination) pagination.classList.add("hidden");
+  }
+}
+
+// Navigate to Project Summary view
+function showProjectSummary() {
+  activeView = "PROJECT_SUMMARY";
+  if (mainIndexContent) mainIndexContent.style.display = "none";
+  if (settingsPanel) settingsPanel.style.display = "none";
+  if (professionalSummaryPanel) professionalSummaryPanel.classList.add("hidden");
+  if (projectsPanel) projectsPanel.classList.add("hidden");
+  if (projectSummaryPanel) projectSummaryPanel.classList.remove("hidden");
+  if (viewTitle) viewTitle.textContent = "PROJECT SUMMARY";
+  renderProjectDetail();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// Set Active Navigation View
+function setView(viewName) {
+  activeView = viewName;
+  
+  // Highlight active sidebar and drawer links
+  navLinks.forEach(link => {
+    const isCurrent = link.getAttribute("data-view") === viewName;
+    if (isCurrent) {
+      link.classList.add("bg-primary", "text-on-primary", "font-bold");
+      link.classList.remove("text-primary");
+      const icon = link.querySelector(".material-symbols-outlined");
+      if (icon) icon.classList.add("filled-icon");
+    } else {
+      link.classList.remove("bg-primary", "text-on-primary", "font-bold");
+      link.classList.add("text-primary");
+      const icon = link.querySelector(".material-symbols-outlined");
+      if (icon) icon.classList.remove("filled-icon");
+    }
+  });
+
+  // Update Main Heading based on view
+  if (viewTitle) {
+    viewTitle.textContent = viewName === "INDEX" ? "CHANGELOG" : viewName;
+  }
+
+  // Toggle View Panels
+  if (viewName === "INDEX") {
+    if (mainIndexContent) mainIndexContent.style.display = "block";
+    if (settingsPanel) settingsPanel.style.display = "none";
+    if (professionalSummaryPanel) professionalSummaryPanel.classList.add("hidden");
+    renderChangelog();
+  } else if (viewName === "SETTINGS") {
+    if (mainIndexContent) mainIndexContent.style.display = "none";
+    if (professionalSummaryPanel) professionalSummaryPanel.classList.add("hidden");
+    if (settingsPanel) settingsPanel.style.display = "block";
+    // Restore actual settings HTML if it was replaced by mock view
+    const saveBtn = document.getElementById("save-settings-btn");
+    if (!saveBtn) {
+      settingsPanel.innerHTML = `
+        <div class="brutalist-border bg-surface-container p-md">
+          <h2 class="text-headline-md font-headline-md mb-md uppercase border-b border-primary pb-xs">SYSTEM_SETTINGS</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-md font-mono text-sm">
+            <div class="flex flex-col gap-xs">
+              <label class="font-bold">PRIMARY COLOR ACCENT</label>
+              <input id="accent-picker" type="color" value="#000000" class="w-full h-10 border border-primary cursor-pointer p-1">
+            </div>
+            <div class="flex flex-col gap-xs">
+              <label class="font-bold">INTERFACE MONOSPACE FONT</label>
+              <select id="font-select" class="w-full p-sm brutalist-border bg-surface-container-lowest">
+                <option value="JetBrains Mono">JetBrains Mono (Default)</option>
+                <option value="Courier New">Courier New</option>
+                <option value="Consolas">Consolas</option>
+              </select>
+            </div>
+          </div>
+          <button id="save-settings-btn" class="mt-lg border border-primary bg-primary text-on-primary px-md py-sm font-label-mono-bold text-label-mono-bold uppercase hover:bg-surface-container-highest hover:text-primary transition-colors">
+            COMPILE & APPLY TO TERMINAL
+          </button>
+        </div>
+      `;
+      initSettings();
+    }
+  } else if (viewName === "PROJECTS") {
+    if (mainIndexContent) mainIndexContent.style.display = "none";
+    if (settingsPanel) settingsPanel.style.display = "none";
+    if (professionalSummaryPanel) professionalSummaryPanel.classList.add("hidden");
+    if (projectSummaryPanel) projectSummaryPanel.classList.add("hidden");
+    if (cataloguePanel) cataloguePanel.classList.add("hidden");
+    if (projectsPanel) projectsPanel.classList.remove("hidden");
+    if (viewTitle) viewTitle.textContent = "PROJECTS";
+    renderProjectsTable();
+  } else if (viewName === "CATALOGUE") {
+    if (mainIndexContent) mainIndexContent.style.display = "none";
+    if (settingsPanel) settingsPanel.style.display = "none";
+    if (professionalSummaryPanel) professionalSummaryPanel.classList.add("hidden");
+    if (projectsPanel) projectsPanel.classList.add("hidden");
+    if (projectSummaryPanel) projectSummaryPanel.classList.add("hidden");
+    if (cataloguePanel) cataloguePanel.classList.remove("hidden");
+    if (viewTitle) viewTitle.textContent = "CATALOGUE";
+    renderCatalogueGrid();
+  } else {
+    // Mock for other sections (CONTRIBUTIONS, CERTIFICATIONS, etc.)
+    if (mainIndexContent) mainIndexContent.style.display = "none";
+    if (professionalSummaryPanel) professionalSummaryPanel.classList.add("hidden");
+    if (projectsPanel) projectsPanel.classList.add("hidden");
+    if (projectSummaryPanel) projectSummaryPanel.classList.add("hidden");
+    if (cataloguePanel) cataloguePanel.classList.add("hidden");
+    if (settingsPanel) settingsPanel.style.display = "block";
+
+    if (settingsPanel) {
+      settingsPanel.innerHTML = `
+        <div class="border-2 border-primary p-lg bg-surface-container">
+          <h2 class="text-headline-md font-headline-md mb-md uppercase">${viewName}</h2>
+          <p class="mb-md font-mono text-sm leading-relaxed">ACCESSING SECURE DATA SEGMENT FOR ${viewName}...</p>
+          <div class="p-md brutalist-border bg-surface-container-lowest font-mono text-xs">
+            status: online<br>
+            protocol: brutalist.portfolio.secure.v1<br>
+            node_id: stich_node_15605905062321337104<br>
+            records_count: ${EXPERIENCES.length}<br>
+            active_profile: jquint
+          </div>
+          <button onclick="window.location.reload()" class="mt-lg border border-primary bg-primary text-on-primary px-md py-sm font-label-mono-bold text-label-mono-bold uppercase hover:bg-surface-container-highest hover:text-primary transition-colors">
+            REFRESH TERMINAL CONNECTION
+          </button>
+        </div>
+      `;
+    }
+  }
+
+  // Close nav drawer on mobile
+  if (window.innerWidth < 768) {
+    navDrawer?.classList.add("-translate-x-full");
+    navDrawer?.classList.add("hidden");
+  }
+}
+
+// Initialize Settings Panel Logic
+function initSettings() {
+  const accentPicker = document.getElementById("accent-picker");
+  const fontSelect = document.getElementById("font-select");
+  const saveBtn = document.getElementById("save-settings-btn");
+
+  saveBtn?.addEventListener("click", () => {
+    const color = accentPicker?.value || "#000000";
+    const font = fontSelect?.value || "JetBrains Mono";
+    
+    // Set custom properties or styles dynamically
+    document.documentElement.style.setProperty('--primary-accent', color);
+    
+    // Mock save confirmation
+    alert(`SETTINGS COMPILATION SUCCESS.\nACCENT: ${color}\nBODY FONT: ${font}`);
+  });
+}
+
+// Event Listeners Initialization
+function initEvents() {
+  // Live Search
+  searchInput?.addEventListener("input", (e) => {
+    searchQuery = e.target.value;
+    maxVisibleRows = 4; // reset pagination
+    renderChangelog();
+  });
+
+  // Filter Tabs Click
+  filterTabs.forEach(tab => {
+    tab.addEventListener("click", () => {
+      // Remove active from all
+      filterTabs.forEach(t => {
+        t.classList.remove("bg-primary", "text-on-primary");
+        t.classList.add("bg-surface", "text-primary");
+      });
+      // Add active to current
+      tab.classList.remove("bg-surface", "text-primary");
+      tab.classList.add("bg-primary", "text-on-primary");
+
+      selectedFilter = tab.getAttribute("data-filter") || "ALL";
+      maxVisibleRows = 4; // reset pagination
+      renderChangelog();
+    });
+  });
+
+  // Load More Button (Experiences)
+  loadMoreBtn?.addEventListener("click", () => {
+    maxVisibleRows += 4;
+    renderChangelog();
+  });
+
+  // Projects Search
+  document.getElementById("project-search-input")?.addEventListener("input", (e) => {
+    projectSearchQuery = e.target.value;
+    maxVisibleProjects = 4;
+    renderProjectsTable();
+  });
+
+  // Projects Filter Tabs
+  document.querySelectorAll("[data-project-filter]").forEach(tab => {
+    tab.addEventListener("click", () => {
+      document.querySelectorAll("[data-project-filter]").forEach(t => {
+        t.classList.remove("bg-primary", "text-on-primary");
+        t.classList.add("bg-surface", "text-primary");
+      });
+      tab.classList.remove("bg-surface", "text-primary");
+      tab.classList.add("bg-primary", "text-on-primary");
+      selectedProjectFilter = tab.getAttribute("data-project-filter") || "ALL";
+      maxVisibleProjects = 4;
+      renderProjectsTable();
+    });
+  });
+
+  // Projects Load More
+  document.getElementById("projects-load-more-btn")?.addEventListener("click", () => {
+    maxVisibleProjects += 4;
+    renderProjectsTable();
+  });
+
+  // Catalogue Search
+  document.getElementById("catalogue-search-input")?.addEventListener("input", (e) => {
+    catalogueSearchQuery = e.target.value;
+    cataloguePage = 1;
+    renderCatalogueGrid();
+  });
+
+  // Catalogue Filters Toggle
+  const catFilterBtn = document.getElementById("catalogue-filter-btn");
+  const catFilterChips = document.getElementById("catalogue-filter-chips");
+  catFilterBtn?.addEventListener("click", () => {
+    catFilterChips?.classList.toggle("hidden");
+  });
+
+  // Catalogue Sort Toggle
+  const catSortBtn = document.getElementById("catalogue-sort-btn");
+  catSortBtn?.addEventListener("click", () => {
+    catalogueSortDesc = !catalogueSortDesc;
+    catSortBtn.textContent = catalogueSortDesc ? "SORT: DESC" : "SORT: ASC";
+    cataloguePage = 1;
+    renderCatalogueGrid();
+  });
+
+  // Catalogue Filter Tabs
+  document.querySelectorAll("[data-catalogue-filter]").forEach(tab => {
+    tab.addEventListener("click", () => {
+      document.querySelectorAll("[data-catalogue-filter]").forEach(t => {
+        t.classList.remove("bg-primary", "text-on-primary");
+        t.classList.add("bg-surface", "text-primary");
+      });
+      tab.classList.remove("bg-surface", "text-primary");
+      tab.classList.add("bg-primary", "text-on-primary");
+      selectedCatalogueFilter = tab.getAttribute("data-catalogue-filter") || "ALL";
+      cataloguePage = 1;
+      renderCatalogueGrid();
+    });
+  });
+
+  // Catalogue Pagination
+  document.getElementById("catalogue-prev-btn")?.addEventListener("click", () => {
+    if (cataloguePage > 1) {
+      cataloguePage--;
+      renderCatalogueGrid();
+    }
+  });
+  document.getElementById("catalogue-next-btn")?.addEventListener("click", () => {
+    cataloguePage++;
+    renderCatalogueGrid();
+  });
+
+  // Mobile Drawer Toggle
+  drawerToggle?.addEventListener("click", () => {
+    navDrawer?.classList.toggle("-translate-x-full");
+    navDrawer?.classList.toggle("hidden");
+  });
+
+  drawerToggleClose?.addEventListener("click", () => {
+    navDrawer?.classList.add("-translate-x-full");
+    navDrawer?.classList.add("hidden");
+  });
+
+  // View Navigation Links (Sidebar & Bottom bar)
+  navLinks.forEach(link => {
+    link.addEventListener("click", (e) => {
+      e.preventDefault();
+      const view = link.getAttribute("data-view") || "INDEX";
+      setView(view);
+    });
+  });
+
+  // Dark Mode Toggle
+  themeToggle?.addEventListener("click", () => {
+    const html = document.documentElement;
+    const icon = themeToggle.querySelector(".material-symbols-outlined");
+    
+    if (html.classList.contains("dark")) {
+      html.classList.remove("dark");
+      html.classList.add("light");
+      if (icon) {
+        icon.textContent = "dark_mode";
+        icon.setAttribute("data-icon", "dark_mode");
+      }
+    } else {
+      html.classList.remove("light");
+      html.classList.add("dark");
+      if (icon) {
+        icon.textContent = "light_mode";
+        icon.setAttribute("data-icon", "light_mode");
+      }
+    }
+  });
+
+  // Handle window resizing to reset sidebar classes
+  window.addEventListener("resize", () => {
+    if (window.innerWidth >= 768) {
+      navDrawer?.classList.remove("-translate-x-full");
+      navDrawer?.classList.remove("hidden");
+    } else {
+      navDrawer?.classList.add("-translate-x-full");
+      navDrawer?.classList.add("hidden");
+    }
+  });
+}
+
+// App Startup
+document.addEventListener("DOMContentLoaded", () => {
+  renderChangelog();
+  initEvents();
+  initSettings();
+});

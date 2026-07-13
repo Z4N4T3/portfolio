@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>jquint: ARCHIVE INDEX</title>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+</head>
+<body class="antialiased font-mono text-body-md bg-surface text-on-surface min-h-screen flex flex-col pt-xl pb-xl md:pb-xs selection:bg-primary selection:text-on-primary">
+
+  <!-- TopAppBar (Web & Mobile) -->
+  <header class="bg-primary text-on-primary fixed top-0 w-full z-50 flex justify-between items-center px-margin-mobile h-xl flat no shadows border-b border-primary">
+    <div class="flex items-center gap-sm">
+      <button id="drawer-toggle" aria-label="Menu" class="flex items-center justify-center hover:bg-on-primary-fixed-variant hover:text-primary transition-colors duration-75 p-xs brutalist-border">
+        <span class="material-symbols-outlined" data-icon="menu">menu</span>
+      </button>
+    </div>
+    <div class="text-headline-md font-headline-md uppercase tracking-tighter truncate">
+      jquint: INDEX_ACCESS
+    </div>
+    <div class="flex items-center gap-sm">
+      <button id="theme-toggle" aria-label="Toggle Theme" class="flex items-center justify-center hover:bg-on-primary-fixed-variant hover:text-primary transition-colors duration-75 p-xs brutalist-border">
+        <span class="material-symbols-outlined" data-icon="dark_mode">dark_mode</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- NavigationDrawer (Web & Sliding Mobile) -->
+  <nav id="nav-drawer" aria-label="Sidebar Navigation" class="fixed inset-y-0 left-0 z-40 flex flex-col h-full w-64 bg-surface border-r-2 border-primary flat no shadows pt-xl -translate-x-full md:translate-x-0 transition-transform duration-300 ease-in-out">
+    <!-- Mobile Close Button -->
+    <div class="flex justify-end p-xs md:hidden">
+      <button id="drawer-toggle-close" class="p-xs hover:bg-surface-container-highest brutalist-border">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </div>
+    <div class="p-md brutalist-border-b bg-primary text-on-primary">
+      <h2 class="text-headline-md font-headline-md uppercase tracking-tighter">SYSTEM_ACCESS</h2>
+    </div>
+    <div class="flex flex-col py-sm overflow-y-auto flex-grow">
+      <a class="flex items-center gap-sm px-md py-sm bg-primary text-on-primary font-bold hover:bg-surface-container-highest transition-colors" href="#" data-view="INDEX">
+        <span class="material-symbols-outlined text-sm filled-icon" data-icon="list_alt">list_alt</span>
+        <span class="font-label-mono-bold text-label-mono-bold uppercase">INDEX</span>
+      </a>
+      <a class="flex items-center gap-sm px-md py-sm text-primary hover:bg-surface-container-highest transition-colors" href="#" data-view="CATALOGUE">
+        <span class="material-symbols-outlined text-sm" data-icon="folder">folder</span>
+        <span class="font-label-mono-bold text-label-mono-bold uppercase">CATALOGUE</span>
+      </a>
+      <a class="flex items-center gap-sm px-md py-sm text-primary hover:bg-surface-container-highest transition-colors" href="#" data-view="PROJECTS">
+        <span class="material-symbols-outlined text-sm" data-icon="work">work</span>
+        <span class="font-label-mono-bold text-label-mono-bold uppercase">PROJECTS</span>
+      </a>
+      <a class="flex items-center gap-sm px-md py-sm text-primary hover:bg-surface-container-highest transition-colors" href="#" data-view="CONTRIBUTIONS">
+        <span class="material-symbols-outlined text-sm" data-icon="group">group</span>
+        <span class="font-label-mono-bold text-label-mono-bold uppercase">CONTRIBUTIONS</span>
+      </a>
+      <a class="flex items-center gap-sm px-md py-sm text-primary hover:bg-surface-container-highest transition-colors" href="#" data-view="CERTIFICATIONS">
+        <span class="material-symbols-outlined text-sm" data-icon="verified">verified</span>
+        <span class="font-label-mono-bold text-label-mono-bold uppercase">CERTIFICATIONS</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- Main Content Area -->
+  <main class="flex-grow md:ml-64 p-margin-mobile md:p-margin-desktop w-full max-w-5xl mx-auto flex flex-col gap-lg mt-md">
+    
+    <!-- Top Filter & Search Controls -->
+    <div id="main-index-content" class="w-full space-y-md">
+      <!-- Search Input -->
+      <div class="flex items-center brutalist-border bg-surface-container-lowest">
+        <span class="material-symbols-outlined px-sm text-on-surface-variant">search</span>
+        <input id="search-input" type="text" placeholder="TYPE TO SEARCH LOG RECORDS" class="w-full py-sm bg-transparent outline-none border-none font-mono text-sm px-xs uppercase placeholder:text-outline">
+      </div>
+
+      <!-- Filter Categories -->
+      <div class="flex flex-wrap gap-xs font-mono text-xs">
+        <button data-filter="ALL" class="px-md py-xs brutalist-border brutalist-hover-invert transition-all bg-primary text-on-primary font-bold">ALL</button>
+        <button data-filter="EDIT" class="px-md py-xs brutalist-border brutalist-hover-invert transition-all bg-surface text-primary">EDIT</button>
+        <button data-filter="CREATED" class="px-md py-xs brutalist-border brutalist-hover-invert transition-all bg-surface text-primary">CREATED</button>
+        <button data-filter="DISPATCH" class="px-md py-xs brutalist-border brutalist-hover-invert transition-all bg-surface text-primary">DISPATCH</button>
+      </div>
+
+      <!-- Header Label -->
+      <div class="bg-primary text-on-primary px-sm py-xs flex justify-between items-center mt-md">
+        <h1 id="view-title" class="text-label-mono-bold font-label-mono-bold uppercase tracking-widest">CHANGELOG</h1>
+        <span class="text-label-mono-sm font-label-mono-sm text-on-primary-fixed-variant">SYS.V.1.0</span>
+      </div>
+
+      <!-- Changelog Table Container -->
+      <div id="changelog-container" class="flex flex-col w-full text-body-md font-body-md">
+        <!-- Rows will be injected by main.js -->
+      </div>
+
+      <!-- Pagination / Load More -->
+      <div class="mt-lg flex justify-center">
+        <button id="load-more-btn" class="bg-surface text-primary border border-primary px-md py-sm font-label-mono-bold text-label-mono-bold uppercase hover:bg-primary hover:text-on-primary transition-colors">
+          LOAD MORE DATA
+        </button>
+      </div>
+    </div>
+
+    <!-- Settings Panel (Hidden by default, controlled via JS) -->
+    <div id="settings-panel" class="w-full space-y-md hidden">
+      <div class="brutalist-border bg-surface-container p-md">
+        <h2 class="text-headline-md font-headline-md mb-md uppercase border-b border-primary pb-xs">SYSTEM_SETTINGS</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-md font-mono text-sm">
+          <div class="flex flex-col gap-xs">
+            <label class="font-bold">PRIMARY COLOR ACCENT</label>
+            <input id="accent-picker" type="color" value="#000000" class="w-full h-10 border border-primary cursor-pointer p-1">
+          </div>
+          <div class="flex flex-col gap-xs">
+            <label class="font-bold">INTERFACE MONOSPACE FONT</label>
+            <select id="font-select" class="w-full p-sm brutalist-border bg-surface-container-lowest">
+              <option value="JetBrains Mono">JetBrains Mono (Default)</option>
+              <option value="Courier New">Courier New</option>
+              <option value="Consolas">Consolas</option>
+            </select>
+          </div>
+        </div>
+        <button id="save-settings-btn" class="mt-lg border border-primary bg-primary text-on-primary px-md py-sm font-label-mono-bold text-label-mono-bold uppercase hover:bg-surface-container-highest hover:text-primary transition-colors">
+          COMPILE & APPLY TO TERMINAL
+        </button>
+      </div>
+    </div>
+
+    <!-- Professional Summary View (shown when a row is clicked, hidden by default) -->
+    <div id="professional-summary-panel" class="w-full hidden">
+      <!-- Back to Index button -->
+      <div class="mb-lg">
+        <button id="back-to-index-btn" class="flex items-center gap-sm text-primary border border-primary px-md py-sm font-label-mono-bold text-label-mono-bold uppercase hover:bg-primary hover:text-on-primary transition-colors">
+          <span class="material-symbols-outlined text-sm">arrow_back</span>
+          BACK TO INDEX
+        </button>
+      </div>
+      <!-- Job Details injected by main.js -->
+      <div id="detail-container" class="w-full flex flex-col md:flex-row gap-lg md:gap-xl">
+        <!-- Job Details will be injected by main.js -->
+      </div>
+    </div>
+
+    <!-- Catalogue View (hidden by default) -->
+    <div id="catalogue-panel" class="w-full hidden space-y-md">
+      <!-- Header -->
+      <div class="mb-lg border-b-2 border-primary pb-sm flex justify-between items-end">
+        <h2 class="font-display-lg text-display-lg uppercase tracking-tighter">CATALOGUE</h2>
+        <span id="catalogue-count" class="font-meta-data text-meta-data text-on-surface-variant">— RECORDS</span>
+      </div>
+      <!-- Search + Filter/Sort Bar -->
+      <div class="flex flex-col sm:flex-row gap-sm mb-lg">
+        <div class="flex items-center brutalist-border bg-surface-container-lowest flex-grow">
+          <span class="material-symbols-outlined px-sm text-on-surface-variant">search</span>
+          <input id="catalogue-search-input" type="text" placeholder="TYPE TO SEARCH CATALOGUE" class="w-full py-sm bg-transparent outline-none border-none font-mono text-sm px-xs uppercase placeholder:text-outline">
+        </div>
+        <div class="flex gap-xs flex-wrap">
+          <button id="catalogue-filter-btn" class="bg-primary text-on-primary font-label-mono-bold text-label-mono-bold px-md py-sm brutalist-border hover:bg-surface hover:text-primary transition-colors flex items-center gap-xs">
+            <span class="material-symbols-outlined text-sm">filter_list</span>
+            FILTER BY
+          </button>
+          <button id="catalogue-sort-btn" class="bg-surface text-primary font-label-mono-bold text-label-mono-bold px-md py-sm brutalist-border hover:bg-primary hover:text-on-primary transition-colors">
+            SORT: DESC
+          </button>
+        </div>
+      </div>
+      <!-- Filter Chips (hidden by default, toggled by JS) -->
+      <div id="catalogue-filter-chips" class="hidden flex flex-wrap gap-xs mb-md font-mono text-xs">
+        <button data-catalogue-filter="ALL"      class="px-md py-xs brutalist-border brutalist-hover-invert transition-all bg-primary text-on-primary font-bold">ALL</button>
+        <button data-catalogue-filter="WEB APP"  class="px-md py-xs brutalist-border brutalist-hover-invert transition-all bg-surface text-primary">WEB APP</button>
+        <button data-catalogue-filter="TOOLING"  class="px-md py-xs brutalist-border brutalist-hover-invert transition-all bg-surface text-primary">TOOLING</button>
+        <button data-catalogue-filter="DESIGN"   class="px-md py-xs brutalist-border brutalist-hover-invert transition-all bg-surface text-primary">DESIGN</button>
+      </div>
+      <!-- Grid Container — rows injected by main.js -->
+      <div id="catalogue-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-0 brutalist-border bg-primary">
+        <!-- Cards injected by main.js -->
+      </div>
+      <!-- Pagination -->
+      <div id="catalogue-pagination" class="mt-lg flex justify-center gap-xs hidden">
+        <button id="catalogue-prev-btn" class="bg-surface text-primary font-label-mono-bold text-label-mono-bold px-md py-xs brutalist-border hover:bg-primary hover:text-on-primary transition-colors">PREV</button>
+        <span id="catalogue-page-display" class="bg-primary text-on-primary font-label-mono-bold text-label-mono-bold px-md py-xs">1</span>
+        <button id="catalogue-next-btn" class="bg-surface text-primary font-label-mono-bold text-label-mono-bold px-md py-xs brutalist-border hover:bg-primary hover:text-on-primary transition-colors">NEXT</button>
+      </div>
+    </div>
+
+    <!-- Projects Table View (hidden by default) -->
+    <div id="projects-panel" class="w-full hidden space-y-md">
+      <!-- Search Input -->
+      <div class="flex items-center brutalist-border bg-surface-container-lowest">
+        <span class="material-symbols-outlined px-sm text-on-surface-variant">search</span>
+        <input id="project-search-input" type="text" placeholder="TYPE TO SEARCH PROJECTS" class="w-full py-sm bg-transparent outline-none border-none font-mono text-sm px-xs uppercase placeholder:text-outline">
+      </div>
+      <!-- Filter Tabs -->
+      <div class="flex flex-wrap gap-xs font-mono text-xs">
+        <button data-project-filter="ALL"      class="px-md py-xs brutalist-border brutalist-hover-invert transition-all bg-primary text-on-primary font-bold">ALL</button>
+        <button data-project-filter="ACTIVE"   class="px-md py-xs brutalist-border brutalist-hover-invert transition-all bg-surface text-primary">ACTIVE</button>
+        <button data-project-filter="SHIPPED"  class="px-md py-xs brutalist-border brutalist-hover-invert transition-all bg-surface text-primary">SHIPPED</button>
+        <button data-project-filter="WIP"      class="px-md py-xs brutalist-border brutalist-hover-invert transition-all bg-surface text-primary">WIP</button>
+        <button data-project-filter="ARCHIVED" class="px-md py-xs brutalist-border brutalist-hover-invert transition-all bg-surface text-primary">ARCHIVED</button>
+      </div>
+      <!-- Header Label -->
+      <div class="bg-primary text-on-primary px-sm py-xs flex justify-between items-center mt-md">
+        <span class="text-label-mono-bold font-label-mono-bold uppercase tracking-widest">PROJECT LOG</span>
+        <span class="text-label-mono-sm font-label-mono-sm text-on-primary-fixed-variant">SYS.V.1.0</span>
+      </div>
+      <!-- Projects Table Container -->
+      <div id="projects-container" class="flex flex-col w-full text-body-md font-body-md">
+        <!-- Rows injected by main.js -->
+      </div>
+      <!-- Load More -->
+      <div class="mt-lg flex justify-center">
+        <button id="projects-load-more-btn" class="hidden bg-surface text-primary border border-primary px-md py-sm font-label-mono-bold text-label-mono-bold uppercase hover:bg-primary hover:text-on-primary transition-colors">
+          LOAD MORE DATA
+        </button>
+      </div>
+    </div>
+
+    <!-- Project Summary View (shown when a project row is clicked) -->
+    <div id="project-summary-panel" class="w-full hidden">
+      <!-- Back to Projects button -->
+      <div class="mb-lg">
+        <button id="back-to-projects-btn" class="flex items-center gap-sm text-primary border border-primary px-md py-sm font-label-mono-bold text-label-mono-bold uppercase hover:bg-primary hover:text-on-primary transition-colors">
+          <span class="material-symbols-outlined text-sm">arrow_back</span>
+          BACK TO PROJECTS
+        </button>
+      </div>
+      <!-- Project Details injected by main.js -->
+      <div id="project-detail-container" class="w-full flex flex-col md:flex-row gap-lg md:gap-xl">
+        <!-- Project Details will be injected by main.js -->
+      </div>
+    </div>
+
+  </main>
+
+  <!-- BottomNavBar (Mobile Only) -->
+  <nav class="md:hidden bg-surface text-primary fixed bottom-0 w-full z-50 border-t-2 border-primary flat no shadows h-xl flex justify-around items-stretch">
+    <a class="flex flex-col items-center justify-center bg-primary text-on-primary p-2 w-full hover:bg-secondary-container transition-colors duration-75" href="#" data-view="INDEX">
+      <span class="material-symbols-outlined mb-xs filled-icon" data-icon="list_alt">list_alt</span>
+      <span class="text-label-mono-sm font-label-mono-sm font-label-mono-bold">INDEX</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-primary p-2 w-full hover:bg-secondary-container transition-colors duration-75" href="#" data-view="CATALOGUE">
+      <span class="material-symbols-outlined mb-xs" data-icon="folder">folder</span>
+      <span class="text-label-mono-sm font-label-mono-sm font-label-mono-bold">CATALOGUE</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-primary p-2 w-full hover:bg-secondary-container transition-colors duration-75" href="#" data-view="CONTRIBUTIONS">
+      <span class="material-symbols-outlined mb-xs" data-icon="group">group</span>
+      <span class="text-label-mono-sm font-label-mono-sm font-label-mono-bold">CONTRIBUTIONS</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-primary p-2 w-full hover:bg-secondary-container transition-colors duration-75" href="#" data-view="CERTIFICATIONS">
+      <span class="material-symbols-outlined mb-xs" data-icon="verified">verified</span>
+      <span class="text-label-mono-sm font-label-mono-sm font-label-mono-bold">CERTS</span>
+    </a>
+  </nav>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
