@@ -338,6 +338,20 @@ const projectSummaryPanel = document.getElementById("project-summary-panel");
 const cataloguePanel = document.getElementById("catalogue-panel");
 const viewTitle = document.getElementById("view-title");
 
+// Theme Toggle Logic
+if (themeToggle) {
+  themeToggle.addEventListener("click", () => {
+    const htmlEl = document.documentElement;
+    const isDark = htmlEl.classList.toggle("dark");
+    htmlEl.classList.toggle("light", !isDark);
+    
+    const iconSpan = themeToggle.querySelector("span");
+    if (iconSpan) {
+      iconSpan.textContent = isDark ? "light_mode" : "dark_mode";
+    }
+  });
+}
+
 // Render Changelog Table Rows
 function renderChangelog() {
   if (!changelogContainer) return;
@@ -378,7 +392,7 @@ function renderChangelog() {
     const row = document.createElement("div");
     
     // Class names based on state
-    row.className = `flex flex-col sm:flex-row sm:items-center py-sm brutalist-border-b cursor-pointer px-xs transition-colors duration-100 ${
+    row.className = `flex flex-col md:flex-row md:items-center py-sm brutalist-border-b cursor-pointer px-xs transition-colors duration-100 ${
       isSelected 
         ? "bg-surface-container-highest font-bold" 
         : "brutalist-row group hover:bg-surface-container"
@@ -386,21 +400,27 @@ function renderChangelog() {
     
     // Action tag styles
     const actionTagClass = exp.action === "DISPATCH"
-      ? "bg-primary text-on-primary text-center px-1 font-label-mono-sm uppercase tracking-wider w-16"
-      : "text-on-surface-variant font-label-mono-sm uppercase w-16";
+      ? "bg-primary text-on-primary text-center px-1 font-label-mono-sm uppercase tracking-wider"
+      : "text-on-surface-variant font-label-mono-sm uppercase";
 
+    // Row layout:
+    // Mobile (flex-col): each child stacks vertically. The meta div is last.
+    // Desktop md+ (flex-row): 4 columns side-by-side.
+    // We group line1 (action+role) and line2 (company+meta) as two flex divs
+    // so on mobile line2 sits below line1. At md+, we switch the row to flex-row
+    // so the children of the ROW become columns — we need 4 items directly in the row.
+    // Solution: use a grid for desktop, flex-col for mobile via conditional wrapping.
     row.innerHTML = `
-      <div class="flex items-center gap-md w-full sm:w-1/3 mb-xs sm:mb-0">
-        <span class="${actionTagClass}">${exp.action}</span>
-        <span class="truncate ${isSelected ? "text-primary" : "group-hover:text-primary"}">${exp.role}</span>
+      <div class="flex items-center gap-sm min-w-0 md:w-[22%] md:shrink-0">
+        <span class="${actionTagClass} shrink-0">${exp.action}</span>
+        <span class="truncate font-bold min-w-0 md:hidden ${isSelected ? "text-primary" : "group-hover:text-primary"}">${exp.role}</span>
       </div>
-      <div class="flex items-center justify-between w-full sm:w-2/3 text-sm">
-        <span class="text-secondary truncate pr-sm">${exp.company}</span>
-        <div class="flex items-center gap-sm text-label-mono-sm font-label-mono-sm text-on-surface-variant whitespace-nowrap">
-          <span class="bg-primary text-on-primary px-1 text-[9px] uppercase tracking-wider">${exp.tag}</span>
-          <span>${exp.postedDate}</span>
-          <span class="hidden sm:inline">${exp.version}</span>
-        </div>
+      <span class="hidden md:block truncate font-bold flex-1 min-w-0 ${isSelected ? "text-primary" : "group-hover:text-primary"}">${exp.role}</span>
+      <span class="text-secondary truncate min-w-0 text-sm flex-1 mt-xs md:mt-0 md:px-sm">${exp.company}</span>
+      <div class="flex items-center gap-xs text-label-mono-sm font-label-mono-sm text-on-surface-variant whitespace-nowrap shrink-0 justify-end">
+        <span class="bg-primary text-on-primary px-1 text-[9px] uppercase tracking-wider">${exp.tag}</span>
+        <span>${exp.postedDate}</span>
+        <span>${exp.version}</span>
       </div>
     `;
 
@@ -439,10 +459,10 @@ function renderDetails() {
 
   detailContainer.innerHTML = `
     <!-- Left/Top Content: Job Description -->
-    <article class="flex-grow md:w-2/3">
-      <header class="mb-lg pb-md border-b border-primary flex justify-between items-end">
-        <div>
-          <div class="flex items-center gap-sm mb-sm text-surface-tint">
+    <article class="flex-grow md:w-2/3 min-w-0">
+      <header class="mb-lg pb-md border-b border-primary">
+        <div class="flex items-start justify-between gap-sm mb-sm">
+          <div class="flex items-center gap-sm text-surface-tint">
             <div class="flex flex-col items-center group">
               <button id="upvote-btn" class="flex flex-col items-center group-hover:-translate-y-0.5 transition-transform" aria-label="Upvote">
                 <span class="material-symbols-outlined text-sm" data-icon="arrow_drop_up">arrow_drop_up</span>
@@ -452,13 +472,13 @@ function renderDetails() {
                 <span class="material-symbols-outlined text-sm" data-icon="arrow_drop_down">arrow_drop_down</span>
               </button>
             </div>
-            <span class="text-meta-data font-meta-data uppercase tracking-widest ml-sm">POINTS : UPDATED ${exp.updatedDaysAgo} DAYS AGO</span>
+            <span class="text-meta-data font-meta-data uppercase tracking-widest">POINTS : UPDATED ${exp.updatedDaysAgo} DAYS AGO</span>
           </div>
-          <h2 class="text-display-lg font-display-lg text-primary m-0">${exp.role}</h2>
+          <div class="flex items-center border border-primary px-2 py-1 cursor-pointer hover:bg-surface-container-highest transition-colors shrink-0">
+            <span class="text-label-mono-sm font-label-mono-sm uppercase text-primary">${exp.version}</span>
+          </div>
         </div>
-        <div class="flex items-center border border-primary px-2 py-1 cursor-pointer hover:bg-surface-container-highest transition-colors">
-          <span class="text-label-mono-sm font-label-mono-sm uppercase text-primary">${exp.version}</span>
-        </div>
+        <h2 class="text-display-lg font-display-lg text-primary m-0 break-words">${exp.role}</h2>
       </header>
       
       <div class="prose max-w-none text-body-md font-body-md text-on-surface space-y-4 mb-xl">
@@ -480,7 +500,7 @@ function renderDetails() {
     </article>
 
     <!-- Right/Bottom Content: Metadata Sidebar -->
-    <aside class="md:w-1/3 flex flex-col gap-lg">
+    <aside class="md:w-1/3 flex flex-col gap-lg md:sticky md:top-24 md:h-fit min-w-0">
       <!-- Visual Anchor / Header Image -->
       <div class="border border-primary bg-surface-container-lowest p-md flex items-center justify-center min-h-[300px] hover:bg-surface-container transition-colors duration-200">
         ${exp.icon 
@@ -493,36 +513,36 @@ function renderDetails() {
         <div class="bg-primary text-on-primary p-sm font-label-mono-bold">
           METADATA
         </div>
-        <div class="flex justify-between items-center p-sm border-b border-primary hover:bg-surface-container transition-colors">
-          <span class="font-bold">COMPANY</span>
-          <span class="text-right w-2/3">${exp.company.toUpperCase()}</span>
+        <div class="flex justify-between items-start p-sm border-b border-primary hover:bg-surface-container transition-colors gap-sm">
+          <span class="font-bold shrink-0">COMPANY</span>
+          <span class="text-right break-words min-w-0">${exp.company.toUpperCase()}</span>
         </div>
-        <div class="flex justify-between items-center p-sm border-b border-primary hover:bg-surface-container transition-colors">
-          <span class="font-bold">ROLE TYPE</span>
-          <span class="text-right w-2/3">${exp.roleType}</span>
+        <div class="flex justify-between items-start p-sm border-b border-primary hover:bg-surface-container transition-colors gap-sm">
+          <span class="font-bold shrink-0">ROLE TYPE</span>
+          <span class="text-right break-words min-w-0">${exp.roleType}</span>
         </div>
-        <div class="flex justify-between items-center p-sm border-b border-primary hover:bg-surface-container transition-colors">
-          <span class="font-bold">LOCATION</span>
-          <span class="text-right w-2/3">${exp.location}</span>
+        <div class="flex justify-between items-start p-sm border-b border-primary hover:bg-surface-container transition-colors gap-sm">
+          <span class="font-bold shrink-0">LOCATION</span>
+          <span class="text-right break-words min-w-0">${exp.location}</span>
         </div>
-        <div class="flex justify-between items-center p-sm border-b border-primary hover:bg-surface-container transition-colors">
-          <span class="font-bold">DURATION</span>
-          <span class="text-right w-2/3">${exp.duration}</span>
+        <div class="flex justify-between items-start p-sm border-b border-primary hover:bg-surface-container transition-colors gap-sm">
+          <span class="font-bold shrink-0">DURATION</span>
+          <span class="text-right break-words min-w-0">${exp.duration}</span>
         </div>
-        <div class="flex justify-between items-center p-sm border-b border-primary hover:bg-surface-container transition-colors">
-          <span class="font-bold">DEPARTMENT</span>
-          <span class="text-right w-2/3">${exp.department}</span>
+        <div class="flex justify-between items-start p-sm border-b border-primary hover:bg-surface-container transition-colors gap-sm">
+          <span class="font-bold shrink-0">DEPARTMENT</span>
+          <span class="text-right break-words min-w-0">${exp.department}</span>
         </div>
         ${exp.keyTools ? `
-        <div class="flex justify-between items-center p-sm border-b border-primary hover:bg-surface-container transition-colors">
-          <span class="font-bold">KEY TOOLS</span>
-          <span class="text-right w-2/3">${exp.keyTools}</span>
+        <div class="flex justify-between items-start p-sm border-b border-primary hover:bg-surface-container transition-colors gap-sm">
+          <span class="font-bold shrink-0">KEY TOOLS</span>
+          <span class="text-right break-words min-w-0">${exp.keyTools}</span>
         </div>
         ` : ''}
         ${exp.achievement ? `
-        <div class="flex justify-between items-center p-sm border-b border-primary hover:bg-surface-container transition-colors">
-          <span class="font-bold">ACHIEVEMENT</span>
-          <span class="text-right w-2/3">${exp.achievement}</span>
+        <div class="flex justify-between items-start p-sm border-b border-primary hover:bg-surface-container transition-colors gap-sm">
+          <span class="font-bold shrink-0">ACHIEVEMENT</span>
+          <span class="text-right break-words min-w-0">${exp.achievement}</span>
         </div>
         ` : ''}
         
@@ -623,21 +643,20 @@ function renderProjectsTable() {
     const isSelected = proj.id === selectedProjectId;
     const row = document.createElement("div");
     const tagCls = statusColors[proj.status] || "text-on-surface-variant";
-    row.className = `flex flex-col sm:flex-row sm:items-center py-sm brutalist-border-b cursor-pointer px-xs transition-colors duration-100 ${
+    row.className = `flex flex-col md:flex-row md:items-center py-sm brutalist-border-b cursor-pointer px-xs transition-colors duration-100 ${
       isSelected ? "bg-surface-container-highest font-bold" : "brutalist-row group hover:bg-surface-container"
     }`;
     row.innerHTML = `
-      <div class="flex items-center gap-md w-full sm:w-1/3 mb-xs sm:mb-0">
-        <span class="text-label-mono-sm font-label-mono-sm uppercase px-1 ${tagCls} whitespace-nowrap">${proj.status}</span>
-        <span class="truncate ${isSelected ? "text-primary" : "group-hover:text-primary"}">${proj.name}</span>
+      <div class="flex items-center gap-sm min-w-0 md:w-[22%] md:shrink-0">
+        <span class="text-label-mono-sm font-label-mono-sm uppercase px-1 ${tagCls} whitespace-nowrap shrink-0">${proj.status}</span>
+        <span class="truncate font-bold min-w-0 md:hidden ${isSelected ? "text-primary" : "group-hover:text-primary"}">${proj.name}</span>
       </div>
-      <div class="flex items-center justify-between w-full sm:w-2/3 text-sm">
-        <span class="text-secondary truncate pr-sm">${proj.tech}</span>
-        <div class="flex items-center gap-sm text-label-mono-sm font-label-mono-sm text-on-surface-variant whitespace-nowrap">
-          <span class="bg-primary text-on-primary px-1 text-[9px] uppercase tracking-wider">${proj.tag}</span>
-          <span>${proj.type}</span>
-          <span class="hidden sm:inline">${proj.version}</span>
-        </div>
+      <span class="hidden md:block truncate font-bold flex-1 min-w-0 ${isSelected ? "text-primary" : "group-hover:text-primary"}">${proj.name}</span>
+      <span class="text-secondary truncate min-w-0 text-sm flex-1 mt-xs md:mt-0 md:px-sm">${proj.tech}</span>
+      <div class="flex items-center gap-xs text-label-mono-sm font-label-mono-sm text-on-surface-variant whitespace-nowrap shrink-0 justify-end">
+        <span class="bg-primary text-on-primary px-1 text-[9px] uppercase tracking-wider">${proj.tag}</span>
+        <span>${proj.type}</span>
+        <span>${proj.version}</span>
       </div>
     `;
     row.addEventListener("click", () => {
@@ -669,15 +688,15 @@ function renderProjectDetail() {
 
   container.innerHTML = `
     <!-- Left: Project Description -->
-    <article class="flex-grow md:w-2/3">
-      <header class="mb-lg pb-md border-b border-primary flex justify-between items-end">
-        <div>
+    <article class="flex-grow md:w-2/3 min-w-0">
+      <header class="mb-lg pb-md border-b border-primary">
+        <div class="flex items-start justify-between gap-sm mb-xs">
           <span class="text-meta-data font-meta-data uppercase tracking-widest text-on-surface-variant">${proj.type} · ${proj.year}</span>
-          <h2 class="text-display-lg font-display-lg text-primary m-0 mt-xs">${proj.name}</h2>
+          <div class="flex items-center border border-primary px-2 py-1 shrink-0">
+            <span class="text-label-mono-sm font-label-mono-sm uppercase text-primary">${proj.version}</span>
+          </div>
         </div>
-        <div class="flex items-center border border-primary px-2 py-1">
-          <span class="text-label-mono-sm font-label-mono-sm uppercase text-primary">${proj.version}</span>
-        </div>
+        <h2 class="text-display-lg font-display-lg text-primary m-0 break-words">${proj.name}</h2>
       </header>
 
       <div class="prose max-w-none text-body-md font-body-md text-on-surface space-y-4 mb-xl">
@@ -705,29 +724,29 @@ function renderProjectDetail() {
     </article>
 
     <!-- Right: Metadata Sidebar -->
-    <aside class="md:w-1/3 flex flex-col gap-lg">
+    <aside class="md:w-1/3 flex flex-col gap-lg min-w-0">
       <div class="border border-primary bg-surface-container-lowest p-md flex items-center justify-center min-h-[240px] hover:bg-surface-container transition-colors duration-200">
         <img alt="Project preview" class="max-w-full max-h-full object-contain mix-blend-multiply" src="${proj.image}">
       </div>
       <div class="border border-primary border-b-0 text-meta-data font-meta-data uppercase text-primary">
         <div class="bg-primary text-on-primary p-sm font-label-mono-bold">PROJECT METADATA</div>
-        <div class="flex justify-between items-center p-sm border-b border-primary hover:bg-surface-container transition-colors">
-          <span class="font-bold">CLIENT</span><span>${proj.client}</span>
+        <div class="flex justify-between items-start p-sm border-b border-primary hover:bg-surface-container transition-colors gap-sm">
+          <span class="font-bold shrink-0">CLIENT</span><span class="text-right break-words min-w-0">${proj.client}</span>
         </div>
-        <div class="flex justify-between items-center p-sm border-b border-primary hover:bg-surface-container transition-colors">
-          <span class="font-bold">ROLE</span><span>${proj.role}</span>
+        <div class="flex justify-between items-start p-sm border-b border-primary hover:bg-surface-container transition-colors gap-sm">
+          <span class="font-bold shrink-0">ROLE</span><span class="text-right break-words min-w-0">${proj.role}</span>
         </div>
-        <div class="flex justify-between items-center p-sm border-b border-primary hover:bg-surface-container transition-colors">
-          <span class="font-bold">STACK</span><span>${proj.stack}</span>
+        <div class="flex justify-between items-start p-sm border-b border-primary hover:bg-surface-container transition-colors gap-sm">
+          <span class="font-bold shrink-0">STACK</span><span class="text-right break-words min-w-0">${proj.stack}</span>
         </div>
-        <div class="flex justify-between items-center p-sm border-b border-primary hover:bg-surface-container transition-colors">
-          <span class="font-bold">TYPE</span><span>${proj.type}</span>
+        <div class="flex justify-between items-start p-sm border-b border-primary hover:bg-surface-container transition-colors gap-sm">
+          <span class="font-bold shrink-0">TYPE</span><span class="text-right break-words min-w-0">${proj.type}</span>
         </div>
-        <div class="flex justify-between items-center p-sm border-b border-primary hover:bg-surface-container transition-colors">
-          <span class="font-bold">STATUS</span><span>${proj.status}</span>
+        <div class="flex justify-between items-start p-sm border-b border-primary hover:bg-surface-container transition-colors gap-sm">
+          <span class="font-bold shrink-0">STATUS</span><span class="text-right break-words min-w-0">${proj.status}</span>
         </div>
-        <div class="flex justify-between items-center p-sm border-b border-primary hover:bg-surface-container transition-colors">
-          <span class="font-bold">YEAR</span><span>${proj.year}</span>
+        <div class="flex justify-between items-start p-sm border-b border-primary hover:bg-surface-container transition-colors gap-sm">
+          <span class="font-bold shrink-0">YEAR</span><span class="text-right break-words min-w-0">${proj.year}</span>
         </div>
       </div>
     </aside>

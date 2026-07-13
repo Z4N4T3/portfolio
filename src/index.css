@@ -3,11 +3,23 @@
 @tailwind utilities;
 
 @layer base {
+  html {
+    overflow-x: hidden;
+  }
+
+  html.dark {
+    filter: invert(1) hue-rotate(180deg);
+  }
+  html.dark img {
+    filter: invert(1) hue-rotate(180deg);
+  }
+
   body {
     background-color: theme('colors.surface');
     color: theme('colors.on-surface');
     font-family: theme('fontFamily.mono');
     min-height: 100vh;
+    overflow-x: hidden;
   }
 
   .material-symbols-outlined {

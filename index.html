@@ -7,7 +7,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
 </head>
-<body class="antialiased font-mono text-body-md bg-surface text-on-surface min-h-screen flex flex-col pt-xl pb-xl md:pb-xs selection:bg-primary selection:text-on-primary">
+<body class="antialiased font-mono text-body-md bg-surface text-on-surface min-h-screen flex flex-col pt-xl pb-xl md:pb-xs overflow-x-hidden selection:bg-primary selection:text-on-primary">
 
   <!-- TopAppBar (Web & Mobile) -->
   <header class="bg-primary text-on-primary fixed top-0 w-full z-50 flex justify-between items-center px-margin-mobile h-xl flat no shadows border-b border-primary">
@@ -62,7 +62,8 @@
   </nav>
 
   <!-- Main Content Area -->
-  <main class="flex-grow md:ml-64 p-margin-mobile md:p-margin-desktop w-full max-w-5xl mx-auto flex flex-col gap-lg mt-md">
+  <main class="flex-grow md:ml-64 min-w-0 flex flex-col">
+    <div class="w-full max-w-5xl mx-auto flex flex-col gap-lg mt-md p-margin-mobile md:p-margin-desktop min-w-0">
     
     <!-- Top Filter & Search Controls -->
     <div id="main-index-content" class="w-full space-y-md">
@@ -225,6 +226,7 @@
       <div id="project-detail-container" class="w-full flex flex-col md:flex-row gap-lg md:gap-xl">
         <!-- Project Details will be injected by main.js -->
       </div>
+    </div>
     </div>
 
   </main>
