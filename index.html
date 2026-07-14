@@ -164,10 +164,11 @@
       </div>
       <!-- Filter Chips (hidden by default, toggled by JS) -->
       <div id="catalogue-filter-chips" class="hidden flex flex-wrap gap-xs mb-md font-mono text-xs">
-        <button data-catalogue-filter="ALL"      class="px-md py-xs brutalist-border brutalist-hover-invert transition-all bg-primary text-on-primary font-bold">ALL</button>
-        <button data-catalogue-filter="WEB APP"  class="px-md py-xs brutalist-border brutalist-hover-invert transition-all bg-surface text-primary">WEB APP</button>
-        <button data-catalogue-filter="TOOLING"  class="px-md py-xs brutalist-border brutalist-hover-invert transition-all bg-surface text-primary">TOOLING</button>
-        <button data-catalogue-filter="DESIGN"   class="px-md py-xs brutalist-border brutalist-hover-invert transition-all bg-surface text-primary">DESIGN</button>
+        <button data-catalogue-filter="ALL"        class="px-md py-xs brutalist-border brutalist-hover-invert transition-all bg-primary text-on-primary font-bold">ALL</button>
+        <button data-catalogue-filter="AUTOMATION" class="px-md py-xs brutalist-border brutalist-hover-invert transition-all bg-surface text-primary">AUTOMATION</button>
+        <button data-catalogue-filter="WEB APP"    class="px-md py-xs brutalist-border brutalist-hover-invert transition-all bg-surface text-primary">WEB APP</button>
+        <button data-catalogue-filter="TOOLING"    class="px-md py-xs brutalist-border brutalist-hover-invert transition-all bg-surface text-primary">TOOLING</button>
+        <button data-catalogue-filter="DESIGN"     class="px-md py-xs brutalist-border brutalist-hover-invert transition-all bg-surface text-primary">DESIGN</button>
       </div>
       <!-- Grid Container — rows injected by main.js -->
       <div id="catalogue-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-0 brutalist-border bg-primary">
@@ -227,6 +228,21 @@
         <!-- Project Details will be injected by main.js -->
       </div>
     </div>
+
+    <!-- Catalogue Detail View (shown when a catalogue card is clicked) -->
+    <div id="catalogue-detail-panel" class="w-full hidden">
+      <!-- Back to Catalogue button -->
+      <div class="mb-lg">
+        <button id="back-to-catalogue-btn" class="flex items-center gap-sm text-primary border border-primary px-md py-sm font-label-mono-bold text-label-mono-bold uppercase hover:bg-primary hover:text-on-primary transition-colors">
+          <span class="material-symbols-outlined text-sm">arrow_back</span>
+          BACK TO CATALOGUE
+        </button>
+      </div>
+      <!-- Catalogue Details injected by main.js -->
+      <div id="catalogue-detail-container" class="w-full">
+        <!-- Diagram content will be injected by main.js -->
+      </div>
+    </div>
     </div>
 
   </main>
@@ -251,6 +267,37 @@
     </a>
   </nav>
 
+  <!-- Mermaid.js for diagram rendering -->
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <script>
+    // Initialize Mermaid with brutalist monochrome theme
+    mermaid.initialize({
+      startOnLoad: false,
+      theme: 'base',
+      themeVariables: {
+        primaryColor: '#e4e2e2',
+        primaryTextColor: '#000000',
+        primaryBorderColor: '#000000',
+        lineColor: '#000000',
+        secondaryColor: '#f5f3f3',
+        tertiaryColor: '#efeded',
+        fontFamily: 'JetBrains Mono, monospace',
+        fontSize: '12px',
+        nodeBorder: '#000000',
+        mainBkg: '#e4e2e2',
+        clusterBkg: '#f5f3f3',
+        clusterBorder: '#000000',
+        titleColor: '#000000',
+        edgeLabelBackground: '#fbf9f8',
+      },
+      flowchart: {
+        htmlLabels: true,
+        curve: 'basis',
+        nodeSpacing: 30,
+        rankSpacing: 40,
+      },
+    });
+  </script>
   <script type="module" src="/src/main.js"></script>
 </body>
 </html>
