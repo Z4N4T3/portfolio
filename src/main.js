@@ -424,6 +424,43 @@ const CATALOGUE_DATA = [
   }
 ];
 
+// Certifications Dataset
+const CERTIFICATIONS = [
+  {
+    id: "cert-1",
+    name: "AWS Cloud Practitioner (CLF-C02)",
+    issuer: "Amazon Web Services",
+    certNumber: "ZNBWER1LPN11Q0SB",
+    icon: "cloud",
+    link: "https://aws.amazon.com/certification/",
+    credlyId: "f34883b9-3fce-4540-9562-c949101d7eaf"
+  },
+  {
+    id: "cert-2",
+    name: "Cisco Cyber Threat Management",
+    issuer: "Cisco",
+    certNumber: "N/A",
+    icon: "security", 
+    link: "https://www.cisco.com/c/en/us/training-events/training-certifications.html"
+  },
+  {
+    id: "cert-3",
+    name: "CCNAv1.1",
+    issuer: "Cisco Networking Academy",
+    certNumber: "N/A",
+    icon: "router",
+    link: "https://www.netacad.com/"
+  },
+  {
+    id: "cert-4",
+    name: "Windows Server 2019 Administration",
+    issuer: "Udemy",
+    certNumber: "N/A",
+    icon: "dns",
+    link: "https://www.udemy.com/"
+  }
+];
+
 // App State
 let activeView = "INDEX"; // INDEX, CATALOGUE, PROJECTS, CONTRIBUTIONS, CERTIFICATIONS, PROFESSIONAL_SUMMARY, PROJECT_SUMMARY, CATALOGUE_DETAIL
 let selectedCatalogueItemId = null;
@@ -458,6 +495,7 @@ const professionalSummaryPanel = document.getElementById("professional-summary-p
 const projectsPanel = document.getElementById("projects-panel");
 const projectSummaryPanel = document.getElementById("project-summary-panel");
 const cataloguePanel = document.getElementById("catalogue-panel");
+const certificationsPanel = document.getElementById("certifications-panel");
 const viewTitle = document.getElementById("view-title");
 
 // Theme Toggle Logic
@@ -719,6 +757,7 @@ function showProfessionalSummary() {
   if (projectsPanel) projectsPanel.classList.add("hidden");
   if (projectSummaryPanel) projectSummaryPanel.classList.add("hidden");
   if (cataloguePanel) cataloguePanel.classList.add("hidden");
+  if (certificationsPanel) certificationsPanel.classList.add("hidden");
   if (viewTitle) viewTitle.textContent = "PROFESSIONAL SUMMARY";
   renderDetails();
   window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1176,6 +1215,7 @@ function showCatalogueDetail() {
   if (projectsPanel) projectsPanel.classList.add("hidden");
   if (projectSummaryPanel) projectSummaryPanel.classList.add("hidden");
   if (cataloguePanel) cataloguePanel.classList.add("hidden");
+  if (certificationsPanel) certificationsPanel.classList.add("hidden");
   const catDetailPanel = document.getElementById("catalogue-detail-panel");
   if (catDetailPanel) catDetailPanel.classList.remove("hidden");
   if (viewTitle) viewTitle.textContent = "SYSTEM SCHEMATIC";
@@ -1241,6 +1281,74 @@ async function renderCatalogueDetail() {
   backBtn?.addEventListener("click", () => setView("CATALOGUE"));
 }
 
+// ─── CERTIFICATIONS ──────────────────────────────────────────────────────────
+
+// Render the Certifications Grid
+function renderCertificationsGrid() {
+  const grid = document.getElementById("certifications-grid");
+  const countLabel = document.getElementById("certifications-count");
+  if (!grid) return;
+  grid.innerHTML = "";
+
+  if (countLabel) countLabel.textContent = `${CERTIFICATIONS.length} RECORDS`;
+
+  CERTIFICATIONS.forEach((item, index) => {
+    const isFirstInRowLg = index % 3 === 0;
+    const isLastInRowLg = index % 3 === 2;
+    const isFirstInRowSm = index % 2 === 0;
+    
+    let borderCls = "brutalist-border-b ";
+    borderCls += "brutalist-border-r ";
+    if (isLastInRowLg) borderCls += "lg:brutalist-border-r-0 ";
+    if (!isFirstInRowSm && (index % 2 !== 0)) borderCls += "sm:brutalist-border-r-0 lg:brutalist-border-r ";
+
+    const imageHtml = item.credlyId
+      ? `<div class="flex items-center justify-center w-full h-full bg-white">
+           <div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="${item.credlyId}" data-share-badge-host="https://www.credly.com"></div>
+         </div>`
+      : `<div class="flex flex-col items-center justify-center gap-2 p-4 w-full h-full">
+           <span class="material-symbols-outlined text-[64px] text-surface-tint group-hover:text-primary transition-colors" data-icon="${item.icon}">${item.icon}</span>
+         </div>`;
+
+    const card = document.createElement("article");
+    card.className = `bg-surface p-sm flex flex-col group hover:bg-surface-container-low transition-colors ${borderCls}`;
+    
+    const contentHtml = `
+        <div class="aspect-square bg-surface-container-highest mb-sm relative overflow-hidden brutalist-border flex items-center justify-center">
+          ${imageHtml}
+          <div class="absolute bottom-0 left-0 w-full bg-primary text-on-primary p-2 border-t-2 border-primary flex justify-between items-center opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+            <span class="text-label-mono-sm font-label-mono-sm uppercase truncate pr-2">${item.issuer}</span>
+            ${!item.credlyId ? '<span class="material-symbols-outlined text-[16px] shrink-0">open_in_new</span>' : ''}
+          </div>
+        </div>
+        <div class="flex flex-col gap-1 flex-grow pointer-events-none">
+          <div class="flex justify-between items-start">
+            <h3 class="font-label-mono-bold text-label-mono-bold uppercase leading-tight line-clamp-2">${item.name}</h3>
+          </div>
+          <p class="font-label-mono-sm text-label-mono-sm text-surface-tint truncate mt-auto pt-1">${item.certNumber !== "N/A" ? 'CERT #: ' + item.certNumber : ''}</p>
+        </div>
+    `;
+
+    if (item.credlyId) {
+      card.innerHTML = `<div class="flex flex-col h-full outline-none">${contentHtml}</div>`;
+    } else {
+      card.innerHTML = `<a href="${item.link}" target="_blank" rel="noopener noreferrer" class="flex flex-col h-full outline-none">${contentHtml}</a>`;
+    }
+
+    grid.appendChild(card);
+  });
+
+  // Reload Credly script to parse new DOM elements
+  const oldScript = document.getElementById('credly-script');
+  if (oldScript) oldScript.remove();
+  const script = document.createElement('script');
+  script.id = 'credly-script';
+  script.type = 'text/javascript';
+  script.async = true;
+  script.src = '//cdn.credly.com/assets/utilities/embed.js';
+  document.body.appendChild(script);
+}
+
 // Set Active Navigation View
 function setView(viewName) {
   activeView = viewName;
@@ -1273,10 +1381,20 @@ function setView(viewName) {
     if (professionalSummaryPanel) professionalSummaryPanel.classList.add("hidden");
     const catDetailPanel = document.getElementById("catalogue-detail-panel");
     if (catDetailPanel) catDetailPanel.classList.add("hidden");
+    if (projectsPanel) projectsPanel.classList.add("hidden");
+    if (projectSummaryPanel) projectSummaryPanel.classList.add("hidden");
+    if (cataloguePanel) cataloguePanel.classList.add("hidden");
+    if (certificationsPanel) certificationsPanel.classList.add("hidden");
     renderChangelog();
   } else if (viewName === "SETTINGS") {
     if (mainIndexContent) mainIndexContent.style.display = "none";
     if (professionalSummaryPanel) professionalSummaryPanel.classList.add("hidden");
+    if (projectsPanel) projectsPanel.classList.add("hidden");
+    if (projectSummaryPanel) projectSummaryPanel.classList.add("hidden");
+    if (cataloguePanel) cataloguePanel.classList.add("hidden");
+    const catDetailPanel = document.getElementById("catalogue-detail-panel");
+    if (catDetailPanel) catDetailPanel.classList.add("hidden");
+    if (certificationsPanel) certificationsPanel.classList.add("hidden");
     if (settingsPanel) settingsPanel.style.display = "block";
     // Restore actual settings HTML if it was replaced by mock view
     const saveBtn = document.getElementById("save-settings-btn");
@@ -1313,6 +1431,7 @@ function setView(viewName) {
     if (cataloguePanel) cataloguePanel.classList.add("hidden");
     const catDetailPanel = document.getElementById("catalogue-detail-panel");
     if (catDetailPanel) catDetailPanel.classList.add("hidden");
+    if (certificationsPanel) certificationsPanel.classList.add("hidden");
     if (projectsPanel) projectsPanel.classList.remove("hidden");
     if (viewTitle) viewTitle.textContent = "PROJECTS";
     renderProjectsTable();
@@ -1324,11 +1443,24 @@ function setView(viewName) {
     if (projectSummaryPanel) projectSummaryPanel.classList.add("hidden");
     const catDetailPanel = document.getElementById("catalogue-detail-panel");
     if (catDetailPanel) catDetailPanel.classList.add("hidden");
+    if (certificationsPanel) certificationsPanel.classList.add("hidden");
     if (cataloguePanel) cataloguePanel.classList.remove("hidden");
     if (viewTitle) viewTitle.textContent = "CATALOGUE";
     renderCatalogueGrid();
+  } else if (viewName === "CERTIFICATIONS") {
+    if (mainIndexContent) mainIndexContent.style.display = "none";
+    if (settingsPanel) settingsPanel.style.display = "none";
+    if (professionalSummaryPanel) professionalSummaryPanel.classList.add("hidden");
+    if (projectsPanel) projectsPanel.classList.add("hidden");
+    if (projectSummaryPanel) projectSummaryPanel.classList.add("hidden");
+    const catDetailPanel = document.getElementById("catalogue-detail-panel");
+    if (catDetailPanel) catDetailPanel.classList.add("hidden");
+    if (cataloguePanel) cataloguePanel.classList.add("hidden");
+    if (certificationsPanel) certificationsPanel.classList.remove("hidden");
+    if (viewTitle) viewTitle.textContent = "CERTIFICATIONS";
+    renderCertificationsGrid();
   } else {
-    // Mock for other sections (CONTRIBUTIONS, CERTIFICATIONS, etc.)
+    // Mock for other sections (CONTRIBUTIONS, etc.)
     if (mainIndexContent) mainIndexContent.style.display = "none";
     if (professionalSummaryPanel) professionalSummaryPanel.classList.add("hidden");
     if (projectsPanel) projectsPanel.classList.add("hidden");
@@ -1336,6 +1468,7 @@ function setView(viewName) {
     if (cataloguePanel) cataloguePanel.classList.add("hidden");
     const catDetailPanel = document.getElementById("catalogue-detail-panel");
     if (catDetailPanel) catDetailPanel.classList.add("hidden");
+    if (certificationsPanel) certificationsPanel.classList.add("hidden");
     if (settingsPanel) settingsPanel.style.display = "block";
 
     if (settingsPanel) {
